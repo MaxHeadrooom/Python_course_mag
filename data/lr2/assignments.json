@@ -1,0 +1,16 @@
+[
+  {
+    "assignment_id": "lr2-squares",
+    "allowed_template": "from typing import Iterable\n",
+    "requirements": [
+      "Сумма квадратов неотрицательных чисел"
+    ]
+  },
+  {
+    "assignment_id": "lr2-unique",
+    "allowed_template": "from typing import Iterable\n",
+    "requirements": [
+      "Уникальные значения в порядке первого появления"
+    ]
+  }
+]

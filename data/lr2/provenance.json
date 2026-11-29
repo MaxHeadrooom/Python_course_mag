@@ -1,0 +1,602 @@
+[
+  {
+    "submission_id": "family-00-base",
+    "assignment_id": "lr2-squares",
+    "family_id": "family-00",
+    "split": "tuning",
+    "variant": "base",
+    "parent_id": null,
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "2c7d48edac09677b65b665da144791a3341e6a9f5a252e5e4a6a20d2ea7c272a"
+  },
+  {
+    "submission_id": "family-00-copy",
+    "assignment_id": "lr2-squares",
+    "family_id": "family-00",
+    "split": "tuning",
+    "variant": "copy",
+    "parent_id": "family-00-base",
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "f10aa653eaf542b582e895a11b18ec68dd4052e81c21a9298ac0426e73b21dad"
+  },
+  {
+    "submission_id": "family-00-formatted",
+    "assignment_id": "lr2-squares",
+    "family_id": "family-00",
+    "split": "tuning",
+    "variant": "formatted",
+    "parent_id": "family-00-base",
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "66c745685c30b1e1b0fb22a040e667b93b35bbc4049a879979bfb56cf0a83a74"
+  },
+  {
+    "submission_id": "family-00-renamed",
+    "assignment_id": "lr2-squares",
+    "family_id": "family-00",
+    "split": "tuning",
+    "variant": "renamed",
+    "parent_id": "family-00-base",
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "adc03a4d8ea82f24f61f06f36d1d3aef9f067156380df17eb613b42954a2471b"
+  },
+  {
+    "submission_id": "family-01-base",
+    "assignment_id": "lr2-squares",
+    "family_id": "family-01",
+    "split": "tuning",
+    "variant": "base",
+    "parent_id": null,
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "c3b0c81887f9b2cc335b0db1ec039ac0c227685d91207ff49999401e04d6babb"
+  },
+  {
+    "submission_id": "family-01-copy",
+    "assignment_id": "lr2-squares",
+    "family_id": "family-01",
+    "split": "tuning",
+    "variant": "copy",
+    "parent_id": "family-01-base",
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "76c14e1968f44af17bd5e6091fe1a732225a6daf7238e4b53589850f9e541b58"
+  },
+  {
+    "submission_id": "family-01-formatted",
+    "assignment_id": "lr2-squares",
+    "family_id": "family-01",
+    "split": "tuning",
+    "variant": "formatted",
+    "parent_id": "family-01-base",
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "7edc1c6828103d1b1c272a9de3aec7e73685493c4f483f3b5b77c0f773d00296"
+  },
+  {
+    "submission_id": "family-01-renamed",
+    "assignment_id": "lr2-squares",
+    "family_id": "family-01",
+    "split": "tuning",
+    "variant": "renamed",
+    "parent_id": "family-01-base",
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "8612be633c758bcf2108a3f1ab77694ff78bc148707853e1313d26a5a8337e72"
+  },
+  {
+    "submission_id": "family-02-base",
+    "assignment_id": "lr2-squares",
+    "family_id": "family-02",
+    "split": "tuning",
+    "variant": "base",
+    "parent_id": null,
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "b2f7fa4a08414ce8a3c4b08a4f95c1c9d3a5455c0dfae41a5a422c57d206ed68"
+  },
+  {
+    "submission_id": "family-02-copy",
+    "assignment_id": "lr2-squares",
+    "family_id": "family-02",
+    "split": "tuning",
+    "variant": "copy",
+    "parent_id": "family-02-base",
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "5ed18987f9585e923da0be8e484b03cdd64d04056cc60c3fbc9230f81c641b2b"
+  },
+  {
+    "submission_id": "family-02-formatted",
+    "assignment_id": "lr2-squares",
+    "family_id": "family-02",
+    "split": "tuning",
+    "variant": "formatted",
+    "parent_id": "family-02-base",
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "4c2e93fbfc8a1c50e56b9c3680d3469964e601f4fb5ba365c422ac0669bb3798"
+  },
+  {
+    "submission_id": "family-02-renamed",
+    "assignment_id": "lr2-squares",
+    "family_id": "family-02",
+    "split": "tuning",
+    "variant": "renamed",
+    "parent_id": "family-02-base",
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "ec7ef942428913dcecabbb573678124ab0b2912a7595858acd03c73f516bf9a4"
+  },
+  {
+    "submission_id": "family-03-base",
+    "assignment_id": "lr2-squares",
+    "family_id": "family-03",
+    "split": "tuning",
+    "variant": "base",
+    "parent_id": null,
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "822c7aa7294c2f2077107a882692f29de9b20d70d6a8c09d14ff2dd0741b265d"
+  },
+  {
+    "submission_id": "family-03-copy",
+    "assignment_id": "lr2-squares",
+    "family_id": "family-03",
+    "split": "tuning",
+    "variant": "copy",
+    "parent_id": "family-03-base",
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "1dccfd7f2ef82d7c6af58b420a5ec6a28c51769602a98a4c8285d648bddcc7be"
+  },
+  {
+    "submission_id": "family-03-formatted",
+    "assignment_id": "lr2-squares",
+    "family_id": "family-03",
+    "split": "tuning",
+    "variant": "formatted",
+    "parent_id": "family-03-base",
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "73c5c271f770e71597181f5e2c1d1c976cdb65cdd5888a32b520f42a88d9d050"
+  },
+  {
+    "submission_id": "family-03-renamed",
+    "assignment_id": "lr2-squares",
+    "family_id": "family-03",
+    "split": "tuning",
+    "variant": "renamed",
+    "parent_id": "family-03-base",
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "2573cf7ecb3e0b524e092237fb06553d15ca34527bc55fc95330fc70c86b79f8"
+  },
+  {
+    "submission_id": "family-04-base",
+    "assignment_id": "lr2-squares",
+    "family_id": "family-04",
+    "split": "evaluation",
+    "variant": "base",
+    "parent_id": null,
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "48fbdfae9f7eb10b3b931339a10532e0ab7bc715fe50001a6185352fb9d9dd76"
+  },
+  {
+    "submission_id": "family-04-copy",
+    "assignment_id": "lr2-squares",
+    "family_id": "family-04",
+    "split": "evaluation",
+    "variant": "copy",
+    "parent_id": "family-04-base",
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "c425598e520c7d47d9a2d64cf00ff5918c78075b00827f17c3eb516abeab00ac"
+  },
+  {
+    "submission_id": "family-04-formatted",
+    "assignment_id": "lr2-squares",
+    "family_id": "family-04",
+    "split": "evaluation",
+    "variant": "formatted",
+    "parent_id": "family-04-base",
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "62bb4c22a762cb5385bfaac9daab037d47fc52a79453998cf4775bd041011a2d"
+  },
+  {
+    "submission_id": "family-04-renamed",
+    "assignment_id": "lr2-squares",
+    "family_id": "family-04",
+    "split": "evaluation",
+    "variant": "renamed",
+    "parent_id": "family-04-base",
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "d0ecfad151633fc2ef38aab50c0341b5374d59fa8894fbd2c042d7f26daf273b"
+  },
+  {
+    "submission_id": "family-05-base",
+    "assignment_id": "lr2-squares",
+    "family_id": "family-05",
+    "split": "evaluation",
+    "variant": "base",
+    "parent_id": null,
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "ce14603a61fa5d9ecde136bfe3f2e55168180089d355e60f3a3379cfccf22594"
+  },
+  {
+    "submission_id": "family-05-copy",
+    "assignment_id": "lr2-squares",
+    "family_id": "family-05",
+    "split": "evaluation",
+    "variant": "copy",
+    "parent_id": "family-05-base",
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "56fba107c04c33e60b36fb0e4b5630de6c370533a2f2166770386552227fc681"
+  },
+  {
+    "submission_id": "family-05-formatted",
+    "assignment_id": "lr2-squares",
+    "family_id": "family-05",
+    "split": "evaluation",
+    "variant": "formatted",
+    "parent_id": "family-05-base",
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "01e4a4da31ee3a0914cd32d46d660ff0a98370a12c39ac80795253fe144ea641"
+  },
+  {
+    "submission_id": "family-05-renamed",
+    "assignment_id": "lr2-squares",
+    "family_id": "family-05",
+    "split": "evaluation",
+    "variant": "renamed",
+    "parent_id": "family-05-base",
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "cf915c628cf26a941ec8ce48fadf36f8e9baeee447c516d773f7dcdf19c95990"
+  },
+  {
+    "submission_id": "family-06-base",
+    "assignment_id": "lr2-unique",
+    "family_id": "family-06",
+    "split": "tuning",
+    "variant": "base",
+    "parent_id": null,
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "2ce1e268b27510f544fa0f9aa0026270f92a2dc2327a57bfcb120ea986997f92"
+  },
+  {
+    "submission_id": "family-06-copy",
+    "assignment_id": "lr2-unique",
+    "family_id": "family-06",
+    "split": "tuning",
+    "variant": "copy",
+    "parent_id": "family-06-base",
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "aeea72475e701e87e8c9f1f5d40bec3dce026ccbd3e8ef03ebc316b796f69bfb"
+  },
+  {
+    "submission_id": "family-06-formatted",
+    "assignment_id": "lr2-unique",
+    "family_id": "family-06",
+    "split": "tuning",
+    "variant": "formatted",
+    "parent_id": "family-06-base",
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "68a9b179848af3307901cc2c24c780792108a604fc4d6b92ef946915d4b2ce04"
+  },
+  {
+    "submission_id": "family-06-renamed",
+    "assignment_id": "lr2-unique",
+    "family_id": "family-06",
+    "split": "tuning",
+    "variant": "renamed",
+    "parent_id": "family-06-base",
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "3f00f5d9fadb0145707e37160bf76139e168b22e0f1031cd1e708887731c2be5"
+  },
+  {
+    "submission_id": "family-07-base",
+    "assignment_id": "lr2-unique",
+    "family_id": "family-07",
+    "split": "tuning",
+    "variant": "base",
+    "parent_id": null,
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "7f41b78bdd165090e86ef6c074a3b89a48adc9a740afb1e8a75a304722f8e8b7"
+  },
+  {
+    "submission_id": "family-07-copy",
+    "assignment_id": "lr2-unique",
+    "family_id": "family-07",
+    "split": "tuning",
+    "variant": "copy",
+    "parent_id": "family-07-base",
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "bd6adf343e6ac1ef63c1c2f5c70277ab7d1741ac72f6ac305c0aadff2af14ea9"
+  },
+  {
+    "submission_id": "family-07-formatted",
+    "assignment_id": "lr2-unique",
+    "family_id": "family-07",
+    "split": "tuning",
+    "variant": "formatted",
+    "parent_id": "family-07-base",
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "6dce212e0b6745e52c4d757c8453bbd79c11880929f163774922c4722162f152"
+  },
+  {
+    "submission_id": "family-07-renamed",
+    "assignment_id": "lr2-unique",
+    "family_id": "family-07",
+    "split": "tuning",
+    "variant": "renamed",
+    "parent_id": "family-07-base",
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "85261dc9412bf31205a1417f4a1d719018016558f1a8a5d66f438b9df0ca514f"
+  },
+  {
+    "submission_id": "family-08-base",
+    "assignment_id": "lr2-unique",
+    "family_id": "family-08",
+    "split": "tuning",
+    "variant": "base",
+    "parent_id": null,
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "8f61614717deae6c9371b13b15c67b78939fb9aa712b4a5bc4ef9629b5b69d0e"
+  },
+  {
+    "submission_id": "family-08-copy",
+    "assignment_id": "lr2-unique",
+    "family_id": "family-08",
+    "split": "tuning",
+    "variant": "copy",
+    "parent_id": "family-08-base",
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "508517c1566ae211f3878c10f67d3d715349a9dadc4f3c31f0fad01a3e162d56"
+  },
+  {
+    "submission_id": "family-08-formatted",
+    "assignment_id": "lr2-unique",
+    "family_id": "family-08",
+    "split": "tuning",
+    "variant": "formatted",
+    "parent_id": "family-08-base",
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "656cfcb5449a28f58c8b4b32f51142a75d6c359d327a8281195eb8a8075eae68"
+  },
+  {
+    "submission_id": "family-08-renamed",
+    "assignment_id": "lr2-unique",
+    "family_id": "family-08",
+    "split": "tuning",
+    "variant": "renamed",
+    "parent_id": "family-08-base",
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "f065d0ea6c7c21cada62ddf56494dcadca57f3bbc7c64f269d187929ad645e3a"
+  },
+  {
+    "submission_id": "family-09-base",
+    "assignment_id": "lr2-unique",
+    "family_id": "family-09",
+    "split": "tuning",
+    "variant": "base",
+    "parent_id": null,
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "0dc392ea66d0ede11d8f9bbabd1331c3a061c1ce3f8ccc9ffe8578a82db6c6c3"
+  },
+  {
+    "submission_id": "family-09-copy",
+    "assignment_id": "lr2-unique",
+    "family_id": "family-09",
+    "split": "tuning",
+    "variant": "copy",
+    "parent_id": "family-09-base",
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "f1449dfd3c0e74dae2263444d60e4a94bbc656c8bd1712383b03a1770080256f"
+  },
+  {
+    "submission_id": "family-09-formatted",
+    "assignment_id": "lr2-unique",
+    "family_id": "family-09",
+    "split": "tuning",
+    "variant": "formatted",
+    "parent_id": "family-09-base",
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "db5e7d48efb8656951c0b33046e5de33e742629d8fafafdc0eefca0bfc72fb9e"
+  },
+  {
+    "submission_id": "family-09-renamed",
+    "assignment_id": "lr2-unique",
+    "family_id": "family-09",
+    "split": "tuning",
+    "variant": "renamed",
+    "parent_id": "family-09-base",
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "448fb80037e72c5a3f0e762571feb31eed48d5c67e4086630a03c0030452ce9b"
+  },
+  {
+    "submission_id": "family-10-base",
+    "assignment_id": "lr2-unique",
+    "family_id": "family-10",
+    "split": "evaluation",
+    "variant": "base",
+    "parent_id": null,
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "cd91ebc7709465b5629f30ad7d0c34d7a172d040776d74bbe9e505d8ef8723f0"
+  },
+  {
+    "submission_id": "family-10-copy",
+    "assignment_id": "lr2-unique",
+    "family_id": "family-10",
+    "split": "evaluation",
+    "variant": "copy",
+    "parent_id": "family-10-base",
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "a4cb7836b1cbb4590946ed19e48fd8d7e175f8fc2b512c1e6acab1ac855c8508"
+  },
+  {
+    "submission_id": "family-10-formatted",
+    "assignment_id": "lr2-unique",
+    "family_id": "family-10",
+    "split": "evaluation",
+    "variant": "formatted",
+    "parent_id": "family-10-base",
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "6e7d95b530522f4e4a0b468bc3200e28e83f59782198499288fdfd128449448b"
+  },
+  {
+    "submission_id": "family-10-renamed",
+    "assignment_id": "lr2-unique",
+    "family_id": "family-10",
+    "split": "evaluation",
+    "variant": "renamed",
+    "parent_id": "family-10-base",
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "bce70d7f76e9683de07046b33be0164f25f59aa584f7dc2a28e44bbb1fba9c44"
+  },
+  {
+    "submission_id": "family-11-base",
+    "assignment_id": "lr2-unique",
+    "family_id": "family-11",
+    "split": "evaluation",
+    "variant": "base",
+    "parent_id": null,
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "77b907ca0273332404910aee1262a7aabec4376765cd21b554e3dcfa44b1b6eb"
+  },
+  {
+    "submission_id": "family-11-copy",
+    "assignment_id": "lr2-unique",
+    "family_id": "family-11",
+    "split": "evaluation",
+    "variant": "copy",
+    "parent_id": "family-11-base",
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "16d7e7a446625c8fca711b69c3e92590ddfe6a070d076fdcbefc2338f745149a"
+  },
+  {
+    "submission_id": "family-11-formatted",
+    "assignment_id": "lr2-unique",
+    "family_id": "family-11",
+    "split": "evaluation",
+    "variant": "formatted",
+    "parent_id": "family-11-base",
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "14e7ad5738a81c1d7599887efa73c1265806bd50068f212bfdb64f7b78ea9ce7"
+  },
+  {
+    "submission_id": "family-11-renamed",
+    "assignment_id": "lr2-unique",
+    "family_id": "family-11",
+    "split": "evaluation",
+    "variant": "renamed",
+    "parent_id": "family-11-base",
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "628a1ab10ea5760d93734329f8c405754d322ed82227e0f9bad23f3883894ede"
+  },
+  {
+    "submission_id": "template-lr2-squares-0-template_only",
+    "assignment_id": "lr2-squares",
+    "family_id": "template-lr2-squares-0",
+    "split": "tuning",
+    "variant": "template_only",
+    "parent_id": null,
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "563d2eab1b3dd1015a857b82dcb5ea9a30cbe616ff73a9acf66802650800ca88"
+  },
+  {
+    "submission_id": "template-lr2-squares-1-template_only",
+    "assignment_id": "lr2-squares",
+    "family_id": "template-lr2-squares-1",
+    "split": "tuning",
+    "variant": "template_only",
+    "parent_id": null,
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "04f51f4c766317514a51b2c8bd44468c0c2eed359eeaa1ef3ba455ce17a50f5f"
+  },
+  {
+    "submission_id": "template-lr2-squares-2-template_only",
+    "assignment_id": "lr2-squares",
+    "family_id": "template-lr2-squares-2",
+    "split": "evaluation",
+    "variant": "template_only",
+    "parent_id": null,
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "8e6dba21d1d916c4e362466146aba096acd3cbefd0c18649e32a9fa70e8fe538"
+  },
+  {
+    "submission_id": "edge-lr2-squares-0-empty",
+    "assignment_id": "lr2-squares",
+    "family_id": "edge-lr2-squares-0",
+    "split": "evaluation",
+    "variant": "empty",
+    "parent_id": null,
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "44bc265d706be01d78226a28ade008de43e3764e7483b4a2746c9bd74a306dda"
+  },
+  {
+    "submission_id": "edge-lr2-squares-1-invalid",
+    "assignment_id": "lr2-squares",
+    "family_id": "edge-lr2-squares-1",
+    "split": "evaluation",
+    "variant": "invalid",
+    "parent_id": null,
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "d11d0f4c45aba57f7ea25e8a51a0f1e3f19ff9ec23ead145f9d65246a9036ac1"
+  },
+  {
+    "submission_id": "edge-lr2-squares-2-short",
+    "assignment_id": "lr2-squares",
+    "family_id": "edge-lr2-squares-2",
+    "split": "evaluation",
+    "variant": "short",
+    "parent_id": null,
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "dd901b829f2200f5129b4b1e7585c01f0140cbee3d376fdf2b225f6f1ae3fb9f"
+  },
+  {
+    "submission_id": "template-lr2-unique-0-template_only",
+    "assignment_id": "lr2-unique",
+    "family_id": "template-lr2-unique-0",
+    "split": "tuning",
+    "variant": "template_only",
+    "parent_id": null,
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "5a648beb848a4d06b7deaa5a3d1c5dcaba88d4aab3c53b1e178b160a2204703d"
+  },
+  {
+    "submission_id": "template-lr2-unique-1-template_only",
+    "assignment_id": "lr2-unique",
+    "family_id": "template-lr2-unique-1",
+    "split": "tuning",
+    "variant": "template_only",
+    "parent_id": null,
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "0a926e99ae3dbc092500756b12d8cdf5ad42d1d4127791622763d4a76e2c481d"
+  },
+  {
+    "submission_id": "template-lr2-unique-2-template_only",
+    "assignment_id": "lr2-unique",
+    "family_id": "template-lr2-unique-2",
+    "split": "evaluation",
+    "variant": "template_only",
+    "parent_id": null,
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "e665e495dabb479076948379f613d828077e88661f31e428511600a495259991"
+  },
+  {
+    "submission_id": "edge-lr2-unique-0-empty",
+    "assignment_id": "lr2-unique",
+    "family_id": "edge-lr2-unique-0",
+    "split": "evaluation",
+    "variant": "empty",
+    "parent_id": null,
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "08287f684adf9d8b5ca3d17ab589e6ba5d0f7b66f041fbeccfa3c5ba59f3ee4e"
+  },
+  {
+    "submission_id": "edge-lr2-unique-1-invalid",
+    "assignment_id": "lr2-unique",
+    "family_id": "edge-lr2-unique-1",
+    "split": "evaluation",
+    "variant": "invalid",
+    "parent_id": null,
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "7a25a76119b195ff75ff516a089300c504d0c807052a6f28a5e2b9f343b717b5"
+  },
+  {
+    "submission_id": "edge-lr2-unique-2-short",
+    "assignment_id": "lr2-unique",
+    "family_id": "edge-lr2-unique-2",
+    "split": "evaluation",
+    "variant": "short",
+    "parent_id": null,
+    "origin": "synthetic authored example; no student data",
+    "submission_hash": "1d2614e09cfb23cf059416f4a5d3317477a2b4c04ba2e0e8d0dc9f43eab3364a"
+  }
+]
