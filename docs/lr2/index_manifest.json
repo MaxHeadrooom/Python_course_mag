@@ -1,0 +1,22 @@
+{
+  "token": {
+    "index_version": "1",
+    "analyzer_version": "2.0",
+    "generation": 60,
+    "fingerprint": "0cf9ff178b2722fb043f5c3a90aeeda4eb7a6c938b6e7842f5314f302ca34295",
+    "config_hashes": {
+      "lr2-squares": "4448fca714b161194c20215455bf5f2ceb4e2536868eca69cd5ae42be88b9bc1",
+      "lr2-unique": "98299388567d3a5f968f3e452545564351d10c7bc0ef0b17610c5492c044c365"
+    }
+  },
+  "ast": {
+    "index_version": "1",
+    "analyzer_version": "2.0",
+    "generation": 60,
+    "fingerprint": "afe664df96101b751eb2277853c343450db3554e51fa1fbf577eb3f6e384a7b7",
+    "config_hashes": {
+      "lr2-squares": "86efef40fc3b24594fba13617d685c11dabf427cc0b004a21c9fc9128b270663",
+      "lr2-unique": "47cc30e50d92de4c1634a11335e752da4d644806084b5be9b96bbcb582ba0561"
+    }
+  }
+}

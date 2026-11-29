@@ -1,0 +1,134 @@
+{
+  "evaluation_errors": [
+    {
+      "method": "token",
+      "left_id": "family-04-base",
+      "right_id": "family-04-renamed",
+      "label": true,
+      "score": 0.09090909090909091,
+      "threshold": 1.0,
+      "kind": "false_negative",
+      "explanation": "Нормализация/локальные признаки не равны происхождению решения; требуется ручной разбор."
+    },
+    {
+      "method": "token",
+      "left_id": "family-04-copy",
+      "right_id": "family-04-renamed",
+      "label": true,
+      "score": 0.09090909090909091,
+      "threshold": 1.0,
+      "kind": "false_negative",
+      "explanation": "Нормализация/локальные признаки не равны происхождению решения; требуется ручной разбор."
+    },
+    {
+      "method": "token",
+      "left_id": "family-04-formatted",
+      "right_id": "family-04-renamed",
+      "label": true,
+      "score": 0.09090909090909091,
+      "threshold": 1.0,
+      "kind": "false_negative",
+      "explanation": "Нормализация/локальные признаки не равны происхождению решения; требуется ручной разбор."
+    },
+    {
+      "method": "token",
+      "left_id": "family-05-base",
+      "right_id": "family-05-renamed",
+      "label": true,
+      "score": 0.20689655172413793,
+      "threshold": 1.0,
+      "kind": "false_negative",
+      "explanation": "Нормализация/локальные признаки не равны происхождению решения; требуется ручной разбор."
+    },
+    {
+      "method": "token",
+      "left_id": "family-05-copy",
+      "right_id": "family-05-renamed",
+      "label": true,
+      "score": 0.20689655172413793,
+      "threshold": 1.0,
+      "kind": "false_negative",
+      "explanation": "Нормализация/локальные признаки не равны происхождению решения; требуется ручной разбор."
+    },
+    {
+      "method": "token",
+      "left_id": "family-05-formatted",
+      "right_id": "family-05-renamed",
+      "label": true,
+      "score": 0.20689655172413793,
+      "threshold": 1.0,
+      "kind": "false_negative",
+      "explanation": "Нормализация/локальные признаки не равны происхождению решения; требуется ручной разбор."
+    },
+    {
+      "method": "token",
+      "left_id": "family-10-base",
+      "right_id": "family-10-renamed",
+      "label": true,
+      "score": 0.060240963855421686,
+      "threshold": 1.0,
+      "kind": "false_negative",
+      "explanation": "Нормализация/локальные признаки не равны происхождению решения; требуется ручной разбор."
+    },
+    {
+      "method": "token",
+      "left_id": "family-10-copy",
+      "right_id": "family-10-renamed",
+      "label": true,
+      "score": 0.060240963855421686,
+      "threshold": 1.0,
+      "kind": "false_negative",
+      "explanation": "Нормализация/локальные признаки не равны происхождению решения; требуется ручной разбор."
+    },
+    {
+      "method": "token",
+      "left_id": "family-10-formatted",
+      "right_id": "family-10-renamed",
+      "label": true,
+      "score": 0.060240963855421686,
+      "threshold": 1.0,
+      "kind": "false_negative",
+      "explanation": "Нормализация/локальные признаки не равны происхождению решения; требуется ручной разбор."
+    },
+    {
+      "method": "token",
+      "left_id": "family-11-base",
+      "right_id": "family-11-renamed",
+      "label": true,
+      "score": 0.13333333333333333,
+      "threshold": 1.0,
+      "kind": "false_negative",
+      "explanation": "Нормализация/локальные признаки не равны происхождению решения; требуется ручной разбор."
+    },
+    {
+      "method": "token",
+      "left_id": "family-11-copy",
+      "right_id": "family-11-renamed",
+      "label": true,
+      "score": 0.13333333333333333,
+      "threshold": 1.0,
+      "kind": "false_negative",
+      "explanation": "Нормализация/локальные признаки не равны происхождению решения; требуется ручной разбор."
+    },
+    {
+      "method": "token",
+      "left_id": "family-11-formatted",
+      "right_id": "family-11-renamed",
+      "label": true,
+      "score": 0.13333333333333333,
+      "threshold": 1.0,
+      "kind": "false_negative",
+      "explanation": "Нормализация/локальные признаки не равны происхождению решения; требуется ручной разбор."
+    }
+  ],
+  "template_diagnostic": {
+    "method": "naive token without template exclusion",
+    "kind": "template_false_positive",
+    "left_id": "template-lr2-squares-0-template_only",
+    "right_id": "template-lr2-squares-1-template_only",
+    "label": false,
+    "score_before": 1.0,
+    "score_after": null,
+    "explanation": "Наивное сравнение даёт 1.0 на двух независимых сдачах с одним разрешённым шаблоном. После исключения шаблона данных недостаточно, score=null."
+  }
+}

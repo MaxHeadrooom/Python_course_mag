@@ -1,0 +1,366 @@
+{
+  "corpus": {
+    "seed": 20261129,
+    "records": 60,
+    "pairs": 438,
+    "corpus_hash": "349325654caee254d02ed7a80e1c9c90059c14c460d245ad545da0bea048377c",
+    "provenance_hash": "282ab66fc00d45c5afad67bec2aed44e0a108f8783ac0d6f48599d95496aa808",
+    "pairs_hash": "4086b7387cdd381495689db8e7c324d80c3f7019e270fffaf109ed2fc4abe302"
+  },
+  "methods": {
+    "token": {
+      "config": {
+        "method": "token",
+        "threshold": 1.0,
+        "analyzer_version": "2.0",
+        "template_version": "1",
+        "index_version": "1",
+        "evidence_limit": 5
+      },
+      "tuning_pairs": 306,
+      "evaluation_pairs": 132,
+      "tuning": {
+        "tp": 24,
+        "fp": 0,
+        "fn": 24,
+        "tn": 256,
+        "abstentions": 2,
+        "positive_abstentions": 0,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "operational_recall": 0.5,
+        "abstention_rate": 0.006535947712418301
+      },
+      "evaluation": {
+        "tp": 12,
+        "fp": 0,
+        "fn": 12,
+        "tn": 80,
+        "abstentions": 28,
+        "positive_abstentions": 0,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "operational_recall": 0.5,
+        "abstention_rate": 0.21212121212121213
+      },
+      "candidate_recall_positive": 1.0,
+      "positive_candidates": 828,
+      "retained_positive_candidates": 828,
+      "full_comparisons": 1392,
+      "indexed_comparisons": 828,
+      "import": {
+        "accepted": 60,
+        "duplicate": 0,
+        "processing_errors": 2,
+        "errors": []
+      }
+    },
+    "ast": {
+      "config": {
+        "method": "ast",
+        "threshold": 1.0,
+        "analyzer_version": "2.0",
+        "template_version": "1",
+        "index_version": "1",
+        "evidence_limit": 5
+      },
+      "tuning_pairs": 306,
+      "evaluation_pairs": 132,
+      "tuning": {
+        "tp": 48,
+        "fp": 0,
+        "fn": 0,
+        "tn": 256,
+        "abstentions": 2,
+        "positive_abstentions": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "operational_recall": 1.0,
+        "abstention_rate": 0.006535947712418301
+      },
+      "evaluation": {
+        "tp": 24,
+        "fp": 0,
+        "fn": 0,
+        "tn": 84,
+        "abstentions": 24,
+        "positive_abstentions": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "operational_recall": 1.0,
+        "abstention_rate": 0.18181818181818182
+      },
+      "candidate_recall_positive": 1.0,
+      "positive_candidates": 1120,
+      "retained_positive_candidates": 1120,
+      "full_comparisons": 1450,
+      "indexed_comparisons": 1120,
+      "import": {
+        "accepted": 60,
+        "duplicate": 0,
+        "processing_errors": 2,
+        "errors": []
+      }
+    }
+  },
+  "error_count": 12,
+  "template_diagnostic": {
+    "method": "naive token without template exclusion",
+    "kind": "template_false_positive",
+    "left_id": "template-lr2-squares-0-template_only",
+    "right_id": "template-lr2-squares-1-template_only",
+    "label": false,
+    "score_before": 1.0,
+    "score_after": null,
+    "explanation": "Наивное сравнение даёт 1.0 на двух независимых сдачах с одним разрешённым шаблоном. После исключения шаблона данных недостаточно, score=null."
+  },
+  "performance": [
+    {
+      "size": 100,
+      "kind": "100 token families",
+      "queries": 20,
+      "repeats": [
+        {
+          "repeat": 0,
+          "build_ms_tracemalloc": 24.317300001712283,
+          "peak_mib": 0.3303699493408203,
+          "full_ms": 18.69069999884232,
+          "indexed_ms": 0.19500000053085387,
+          "full_comparisons": 1980,
+          "indexed_comparisons": 0,
+          "candidate_recall_positive": null
+        },
+        {
+          "repeat": 1,
+          "build_ms_tracemalloc": 19.092500002443558,
+          "peak_mib": 0.31351757049560547,
+          "full_ms": 19.023499997274484,
+          "indexed_ms": 0.18880000061471947,
+          "full_comparisons": 1980,
+          "indexed_comparisons": 0,
+          "candidate_recall_positive": null
+        },
+        {
+          "repeat": 2,
+          "build_ms_tracemalloc": 18.258700001752004,
+          "peak_mib": 0.31270790100097656,
+          "full_ms": 21.343000000342727,
+          "indexed_ms": 0.19279999833088368,
+          "full_comparisons": 1980,
+          "indexed_comparisons": 0,
+          "candidate_recall_positive": null
+        }
+      ],
+      "median": {
+        "build_ms_tracemalloc": 19.092500002443558,
+        "peak_mib": 0.31351757049560547,
+        "full_ms": 19.023499997274484,
+        "indexed_ms": 0.19279999833088368
+      },
+      "speedup": 98.66960664919883,
+      "candidate_recall_positive": null,
+      "full_comparisons": 1980,
+      "indexed_comparisons": 0,
+      "all_pairs_count": 4950
+    },
+    {
+      "size": 1000,
+      "kind": "100 token families",
+      "queries": 20,
+      "repeats": [
+        {
+          "repeat": 0,
+          "build_ms_tracemalloc": 200.32129999890458,
+          "peak_mib": 2.3737144470214844,
+          "full_ms": 185.4001000028802,
+          "indexed_ms": 2.454499997838866,
+          "full_comparisons": 19980,
+          "indexed_comparisons": 180,
+          "candidate_recall_positive": 1.0
+        },
+        {
+          "repeat": 1,
+          "build_ms_tracemalloc": 183.6460000013176,
+          "peak_mib": 2.239297866821289,
+          "full_ms": 185.57890000010957,
+          "indexed_ms": 2.4880999990273267,
+          "full_comparisons": 19980,
+          "indexed_comparisons": 180,
+          "candidate_recall_positive": 1.0
+        },
+        {
+          "repeat": 2,
+          "build_ms_tracemalloc": 184.56510000032722,
+          "peak_mib": 2.2420997619628906,
+          "full_ms": 186.96160000035889,
+          "indexed_ms": 2.525900003092829,
+          "full_comparisons": 19980,
+          "indexed_comparisons": 180,
+          "candidate_recall_positive": 1.0
+        }
+      ],
+      "median": {
+        "build_ms_tracemalloc": 184.56510000032722,
+        "peak_mib": 2.2420997619628906,
+        "full_ms": 185.57890000010957,
+        "indexed_ms": 2.4880999990273267
+      },
+      "speedup": 74.58659220797314,
+      "candidate_recall_positive": 1.0,
+      "full_comparisons": 19980,
+      "indexed_comparisons": 180,
+      "all_pairs_count": 499500
+    },
+    {
+      "size": 5000,
+      "kind": "100 token families",
+      "queries": 20,
+      "repeats": [
+        {
+          "repeat": 0,
+          "build_ms_tracemalloc": 1023.6913000007917,
+          "peak_mib": 12.90412712097168,
+          "full_ms": 964.9855999996362,
+          "indexed_ms": 12.906500000099186,
+          "full_comparisons": 99980,
+          "indexed_comparisons": 980,
+          "candidate_recall_positive": 1.0
+        },
+        {
+          "repeat": 1,
+          "build_ms_tracemalloc": 1055.0115000005462,
+          "peak_mib": 12.14909553527832,
+          "full_ms": 989.4825000010314,
+          "indexed_ms": 12.964800000190735,
+          "full_comparisons": 99980,
+          "indexed_comparisons": 980,
+          "candidate_recall_positive": 1.0
+        },
+        {
+          "repeat": 2,
+          "build_ms_tracemalloc": 1038.8951999993878,
+          "peak_mib": 12.149018287658691,
+          "full_ms": 993.9449999983481,
+          "indexed_ms": 13.097799997922266,
+          "full_comparisons": 99980,
+          "indexed_comparisons": 980,
+          "candidate_recall_positive": 1.0
+        }
+      ],
+      "median": {
+        "build_ms_tracemalloc": 1038.8951999993878,
+        "peak_mib": 12.14909553527832,
+        "full_ms": 989.4825000010314,
+        "indexed_ms": 12.964800000190735
+      },
+      "speedup": 76.32069140954542,
+      "candidate_recall_positive": 1.0,
+      "full_comparisons": 99980,
+      "indexed_comparisons": 980,
+      "all_pairs_count": 12497500
+    },
+    {
+      "size": 1000,
+      "kind": "dense",
+      "queries": 20,
+      "repeats": [
+        {
+          "repeat": 0,
+          "build_ms_tracemalloc": 204.55930000025546,
+          "peak_mib": 2.3340864181518555,
+          "full_ms": 270.55749999999534,
+          "indexed_ms": 262.55070000115666,
+          "full_comparisons": 19980,
+          "indexed_comparisons": 19980,
+          "candidate_recall_positive": 1.0
+        },
+        {
+          "repeat": 1,
+          "build_ms_tracemalloc": 190.81220000225585,
+          "peak_mib": 2.3354902267456055,
+          "full_ms": 270.0817000004463,
+          "indexed_ms": 271.2848999981361,
+          "full_comparisons": 19980,
+          "indexed_comparisons": 19980,
+          "candidate_recall_positive": 1.0
+        },
+        {
+          "repeat": 2,
+          "build_ms_tracemalloc": 196.50729999921168,
+          "peak_mib": 2.332061767578125,
+          "full_ms": 275.3069000027608,
+          "indexed_ms": 268.63150000281166,
+          "full_comparisons": 19980,
+          "indexed_comparisons": 19980,
+          "candidate_recall_positive": 1.0
+        }
+      ],
+      "median": {
+        "build_ms_tracemalloc": 196.50729999921168,
+        "peak_mib": 2.3340864181518555,
+        "full_ms": 270.55749999999534,
+        "indexed_ms": 268.63150000281166
+      },
+      "speedup": 1.0071696729429107,
+      "candidate_recall_positive": 1.0,
+      "full_comparisons": 19980,
+      "indexed_comparisons": 19980,
+      "all_pairs_count": 499500
+    }
+  ],
+  "profile": {
+    "documents": 20,
+    "pairs": 190,
+    "slow_ms": [
+      29.19579999797861,
+      30.069700002059108,
+      28.56679999968037
+    ],
+    "cached_ms": [
+      2.2535999996762257,
+      1.8251000001328066,
+      1.8425000016577542
+    ],
+    "slow_median_ms": 29.19579999797861,
+    "cached_median_ms": 1.8425000016577542,
+    "speedup": 15.845753037563227,
+    "scores_equal": true
+  },
+  "reproducibility": {
+    "seed": 20261129,
+    "repeats": 3,
+    "python": "3.13.0 (tags/v3.13.0:60403a5, Oct  7 2024, 09:38:07) [MSC v.1941 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "base_commit": "7bc2f6f0861319203a9a71fa97299c26d9aa7948",
+    "source_hash": "978b03e603c6d71311f74cb1e7640753211cea10603da91ba447369e8176bec9",
+    "timing": "perf_counter wall time; build is timed under tracemalloc; query timing without tracemalloc",
+    "memory": "tracemalloc peak during source -> validate -> features -> full index; Python allocations, not RSS",
+    "dependencies": [
+      "annotated-types==0.8.0",
+      "ast_serialize==0.13.0",
+      "colorama==0.4.6",
+      "iniconfig==2.3.1",
+      "librt==0.16.0",
+      "mypy==2.4.0",
+      "mypy_extensions==1.1.0",
+      "packaging==26.3",
+      "pathspec==1.1.1",
+      "pluggy==1.6.0",
+      "pydantic==2.14.1",
+      "pydantic_core==2.50.1",
+      "Pygments==2.21.0",
+      "pytest==9.1.1",
+      "ruff==0.17.0",
+      "-e git+https://github.com/MaxHeadrooom/Python_course_mag.git@7bc2f6f0861319203a9a71fa97299c26d9aa7948#egg=school_lab",
+      "setuptools==84.2.1",
+      "typing-inspection==0.4.4",
+      "typing_extensions==4.16.0",
+      "wheel==0.48.0"
+    ]
+  }
+}

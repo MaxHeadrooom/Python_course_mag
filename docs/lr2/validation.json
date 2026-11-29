@@ -1,0 +1,8 @@
+{
+  "tests": 255,
+  "pytest": "passed",
+  "mypy": "passed",
+  "ruff": "passed",
+  "non_editable_install": "passed",
+  "interpreter": "3.13.0 (tags/v3.13.0:60403a5, Oct  7 2024, 09:38:07) [MSC v.1941 64 bit (AMD64)]"
+}

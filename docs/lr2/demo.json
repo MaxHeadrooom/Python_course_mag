@@ -1,0 +1,607 @@
+{
+  "import": {
+    "accepted": 60,
+    "duplicate": 0,
+    "processing_errors": 2,
+    "errors": []
+  },
+  "search": {
+    "query_id": "family-00-base",
+    "mode": "indexed",
+    "comparisons": 18,
+    "index_generation": 60,
+    "results": [
+      {
+        "left_id": "family-00-base",
+        "right_id": "family-00-copy",
+        "left_hash": "2c7d48edac09677b65b665da144791a3341e6a9f5a252e5e4a6a20d2ea7c272a",
+        "right_hash": "f10aa653eaf542b582e895a11b18ec68dd4052e81c21a9298ac0426e73b21dad",
+        "method": "token",
+        "analyzer_version": "2.0",
+        "template_version": "1",
+        "index_version": "1",
+        "config_hash": "4448fca714b161194c20215455bf5f2ceb4e2536868eca69cd5ae42be88b9bc1",
+        "score": 1.0,
+        "status": "ok",
+        "evidence": [
+          {
+            "feature": [
+              "def",
+              "solve",
+              "("
+            ],
+            "left": {
+              "submission_id": "family-00-base",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            },
+            "right": {
+              "submission_id": "family-00-copy",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            }
+          },
+          {
+            "feature": [
+              "solve",
+              "(",
+              "values"
+            ],
+            "left": {
+              "submission_id": "family-00-base",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            },
+            "right": {
+              "submission_id": "family-00-copy",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            }
+          },
+          {
+            "feature": [
+              "(",
+              "values",
+              ")"
+            ],
+            "left": {
+              "submission_id": "family-00-base",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            },
+            "right": {
+              "submission_id": "family-00-copy",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            }
+          },
+          {
+            "feature": [
+              "values",
+              ")",
+              ":"
+            ],
+            "left": {
+              "submission_id": "family-00-base",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            },
+            "right": {
+              "submission_id": "family-00-copy",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            }
+          },
+          {
+            "feature": [
+              ")",
+              ":",
+              "total"
+            ],
+            "left": {
+              "submission_id": "family-00-base",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 4
+            },
+            "right": {
+              "submission_id": "family-00-copy",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 4
+            }
+          }
+        ],
+        "left_template_lines": [
+          1
+        ],
+        "right_template_lines": [
+          1
+        ],
+        "review_required": true,
+        "explanation": "Сходство представлений кода. Разрешённый шаблон исключён. Сигнал требует ручного разбора и не доказывает нарушение."
+      },
+      {
+        "left_id": "family-00-base",
+        "right_id": "family-00-formatted",
+        "left_hash": "2c7d48edac09677b65b665da144791a3341e6a9f5a252e5e4a6a20d2ea7c272a",
+        "right_hash": "66c745685c30b1e1b0fb22a040e667b93b35bbc4049a879979bfb56cf0a83a74",
+        "method": "token",
+        "analyzer_version": "2.0",
+        "template_version": "1",
+        "index_version": "1",
+        "config_hash": "4448fca714b161194c20215455bf5f2ceb4e2536868eca69cd5ae42be88b9bc1",
+        "score": 1.0,
+        "status": "ok",
+        "evidence": [
+          {
+            "feature": [
+              "def",
+              "solve",
+              "("
+            ],
+            "left": {
+              "submission_id": "family-00-base",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            },
+            "right": {
+              "submission_id": "family-00-formatted",
+              "field": "code",
+              "start_line": 4,
+              "end_line": 4
+            }
+          },
+          {
+            "feature": [
+              "solve",
+              "(",
+              "values"
+            ],
+            "left": {
+              "submission_id": "family-00-base",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            },
+            "right": {
+              "submission_id": "family-00-formatted",
+              "field": "code",
+              "start_line": 4,
+              "end_line": 4
+            }
+          },
+          {
+            "feature": [
+              "(",
+              "values",
+              ")"
+            ],
+            "left": {
+              "submission_id": "family-00-base",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            },
+            "right": {
+              "submission_id": "family-00-formatted",
+              "field": "code",
+              "start_line": 4,
+              "end_line": 4
+            }
+          },
+          {
+            "feature": [
+              "values",
+              ")",
+              ":"
+            ],
+            "left": {
+              "submission_id": "family-00-base",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            },
+            "right": {
+              "submission_id": "family-00-formatted",
+              "field": "code",
+              "start_line": 4,
+              "end_line": 4
+            }
+          },
+          {
+            "feature": [
+              ")",
+              ":",
+              "total"
+            ],
+            "left": {
+              "submission_id": "family-00-base",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 4
+            },
+            "right": {
+              "submission_id": "family-00-formatted",
+              "field": "code",
+              "start_line": 4,
+              "end_line": 5
+            }
+          }
+        ],
+        "left_template_lines": [
+          1
+        ],
+        "right_template_lines": [
+          1
+        ],
+        "review_required": true,
+        "explanation": "Сходство представлений кода. Разрешённый шаблон исключён. Сигнал требует ручного разбора и не доказывает нарушение."
+      },
+      {
+        "left_id": "family-00-base",
+        "right_id": "family-04-base",
+        "left_hash": "2c7d48edac09677b65b665da144791a3341e6a9f5a252e5e4a6a20d2ea7c272a",
+        "right_hash": "48fbdfae9f7eb10b3b931339a10532e0ab7bc715fe50001a6185352fb9d9dd76",
+        "method": "token",
+        "analyzer_version": "2.0",
+        "template_version": "1",
+        "index_version": "1",
+        "config_hash": "4448fca714b161194c20215455bf5f2ceb4e2536868eca69cd5ae42be88b9bc1",
+        "score": 0.23076923076923078,
+        "status": "ok",
+        "evidence": [
+          {
+            "feature": [
+              "def",
+              "solve",
+              "("
+            ],
+            "left": {
+              "submission_id": "family-00-base",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            },
+            "right": {
+              "submission_id": "family-04-base",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            }
+          },
+          {
+            "feature": [
+              "solve",
+              "(",
+              "values"
+            ],
+            "left": {
+              "submission_id": "family-00-base",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            },
+            "right": {
+              "submission_id": "family-04-base",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            }
+          },
+          {
+            "feature": [
+              "(",
+              "values",
+              ")"
+            ],
+            "left": {
+              "submission_id": "family-00-base",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            },
+            "right": {
+              "submission_id": "family-04-base",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            }
+          },
+          {
+            "feature": [
+              "values",
+              ")",
+              ":"
+            ],
+            "left": {
+              "submission_id": "family-00-base",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            },
+            "right": {
+              "submission_id": "family-04-base",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            }
+          },
+          {
+            "feature": [
+              "for",
+              "value",
+              "in"
+            ],
+            "left": {
+              "submission_id": "family-00-base",
+              "field": "code",
+              "start_line": 5,
+              "end_line": 5
+            },
+            "right": {
+              "submission_id": "family-04-base",
+              "field": "code",
+              "start_line": 4,
+              "end_line": 4
+            }
+          }
+        ],
+        "left_template_lines": [
+          1
+        ],
+        "right_template_lines": [
+          1
+        ],
+        "review_required": false,
+        "explanation": "Сходство представлений кода. Разрешённый шаблон исключён. Сигнал требует ручного разбора и не доказывает нарушение."
+      },
+      {
+        "left_id": "family-00-base",
+        "right_id": "family-04-copy",
+        "left_hash": "2c7d48edac09677b65b665da144791a3341e6a9f5a252e5e4a6a20d2ea7c272a",
+        "right_hash": "c425598e520c7d47d9a2d64cf00ff5918c78075b00827f17c3eb516abeab00ac",
+        "method": "token",
+        "analyzer_version": "2.0",
+        "template_version": "1",
+        "index_version": "1",
+        "config_hash": "4448fca714b161194c20215455bf5f2ceb4e2536868eca69cd5ae42be88b9bc1",
+        "score": 0.23076923076923078,
+        "status": "ok",
+        "evidence": [
+          {
+            "feature": [
+              "def",
+              "solve",
+              "("
+            ],
+            "left": {
+              "submission_id": "family-00-base",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            },
+            "right": {
+              "submission_id": "family-04-copy",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            }
+          },
+          {
+            "feature": [
+              "solve",
+              "(",
+              "values"
+            ],
+            "left": {
+              "submission_id": "family-00-base",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            },
+            "right": {
+              "submission_id": "family-04-copy",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            }
+          },
+          {
+            "feature": [
+              "(",
+              "values",
+              ")"
+            ],
+            "left": {
+              "submission_id": "family-00-base",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            },
+            "right": {
+              "submission_id": "family-04-copy",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            }
+          },
+          {
+            "feature": [
+              "values",
+              ")",
+              ":"
+            ],
+            "left": {
+              "submission_id": "family-00-base",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            },
+            "right": {
+              "submission_id": "family-04-copy",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            }
+          },
+          {
+            "feature": [
+              "for",
+              "value",
+              "in"
+            ],
+            "left": {
+              "submission_id": "family-00-base",
+              "field": "code",
+              "start_line": 5,
+              "end_line": 5
+            },
+            "right": {
+              "submission_id": "family-04-copy",
+              "field": "code",
+              "start_line": 4,
+              "end_line": 4
+            }
+          }
+        ],
+        "left_template_lines": [
+          1
+        ],
+        "right_template_lines": [
+          1
+        ],
+        "review_required": false,
+        "explanation": "Сходство представлений кода. Разрешённый шаблон исключён. Сигнал требует ручного разбора и не доказывает нарушение."
+      },
+      {
+        "left_id": "family-00-base",
+        "right_id": "family-04-formatted",
+        "left_hash": "2c7d48edac09677b65b665da144791a3341e6a9f5a252e5e4a6a20d2ea7c272a",
+        "right_hash": "62bb4c22a762cb5385bfaac9daab037d47fc52a79453998cf4775bd041011a2d",
+        "method": "token",
+        "analyzer_version": "2.0",
+        "template_version": "1",
+        "index_version": "1",
+        "config_hash": "4448fca714b161194c20215455bf5f2ceb4e2536868eca69cd5ae42be88b9bc1",
+        "score": 0.23076923076923078,
+        "status": "ok",
+        "evidence": [
+          {
+            "feature": [
+              "def",
+              "solve",
+              "("
+            ],
+            "left": {
+              "submission_id": "family-00-base",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            },
+            "right": {
+              "submission_id": "family-04-formatted",
+              "field": "code",
+              "start_line": 4,
+              "end_line": 4
+            }
+          },
+          {
+            "feature": [
+              "solve",
+              "(",
+              "values"
+            ],
+            "left": {
+              "submission_id": "family-00-base",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            },
+            "right": {
+              "submission_id": "family-04-formatted",
+              "field": "code",
+              "start_line": 4,
+              "end_line": 4
+            }
+          },
+          {
+            "feature": [
+              "(",
+              "values",
+              ")"
+            ],
+            "left": {
+              "submission_id": "family-00-base",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            },
+            "right": {
+              "submission_id": "family-04-formatted",
+              "field": "code",
+              "start_line": 4,
+              "end_line": 4
+            }
+          },
+          {
+            "feature": [
+              "values",
+              ")",
+              ":"
+            ],
+            "left": {
+              "submission_id": "family-00-base",
+              "field": "code",
+              "start_line": 3,
+              "end_line": 3
+            },
+            "right": {
+              "submission_id": "family-04-formatted",
+              "field": "code",
+              "start_line": 4,
+              "end_line": 4
+            }
+          },
+          {
+            "feature": [
+              "for",
+              "value",
+              "in"
+            ],
+            "left": {
+              "submission_id": "family-00-base",
+              "field": "code",
+              "start_line": 5,
+              "end_line": 5
+            },
+            "right": {
+              "submission_id": "family-04-formatted",
+              "field": "code",
+              "start_line": 5,
+              "end_line": 5
+            }
+          }
+        ],
+        "left_template_lines": [
+          1
+        ],
+        "right_template_lines": [
+          1
+        ],
+        "review_required": false,
+        "explanation": "Сходство представлений кода. Разрешённый шаблон исключён. Сигнал требует ручного разбора и не доказывает нарушение."
+      }
+    ]
+  },
+  "index_hash": "0cf9ff178b2722fb043f5c3a90aeeda4eb7a6c938b6e7842f5314f302ca34295"
+}
