@@ -10,9 +10,9 @@ def test_tokenize_comments() -> None:
     res = code_tokens(code)
 
     assert res == (
-        CodeToken("x", 1),
-        CodeToken("=", 1),
-        CodeToken("1", 1),
+        CodeToken("x", 1, 1),
+        CodeToken("=", 1, 1),
+        CodeToken("1", 1, 1),
     )
 
 
@@ -30,12 +30,12 @@ def test_service_tokens_removed() -> None:
     res = code_tokens(code)
 
     assert res == (
-        CodeToken("if", 1),
-        CodeToken("x", 1),
-        CodeToken(":", 1),
-        CodeToken("y", 2),
-        CodeToken("=", 2),
-        CodeToken("1", 2),
+        CodeToken("if", 1, 1),
+        CodeToken("x", 1, 1),
+        CodeToken(":", 1, 1),
+        CodeToken("y", 2, 2),
+        CodeToken("=", 2, 2),
+        CodeToken("1", 2, 2),
     )
 
 
@@ -45,12 +45,12 @@ def test_tokenize_lines() -> None:
     res = code_tokens(code)
 
     assert res == (
-        CodeToken("a", 1),
-        CodeToken("=", 1),
-        CodeToken("1", 1),
-        CodeToken("b", 3),
-        CodeToken("=", 3),
-        CodeToken("2", 3),
+        CodeToken("a", 1, 1),
+        CodeToken("=", 1, 1),
+        CodeToken("1", 1, 1),
+        CodeToken("b", 3, 3),
+        CodeToken("=", 3, 3),
+        CodeToken("2", 3, 3),
     )
 
 
@@ -88,11 +88,11 @@ def test_wrong_syntax_list() -> None:
 
 def test_trigrams_normal() -> None:
     tokens = (
-        CodeToken("a", 1),
-        CodeToken("=", 1),
-        CodeToken("b", 1),
-        CodeToken("+", 1),
-        CodeToken("c", 1)
+        CodeToken("a", 1, 1),
+        CodeToken("=", 1, 1),
+        CodeToken("b", 1, 1),
+        CodeToken("+", 1, 1),
+        CodeToken("c", 1, 1)
     )
 
     res = token_trigrams(tokens)
@@ -107,9 +107,9 @@ def test_trigrams_normal() -> None:
 
 def test_equally_3() -> None:
     tokens = (
-        CodeToken("a", 1),
-        CodeToken("+", 1),
-        CodeToken("b", 1),
+        CodeToken("a", 1, 1),
+        CodeToken("+", 1, 1),
+        CodeToken("b", 1, 1),
     )
 
     res = token_trigrams(tokens)
@@ -122,9 +122,9 @@ def test_equally_3() -> None:
 
 def test_different_lines() -> None:
     tokens = (
-        CodeToken("a", 1),
-        CodeToken("+", 2),
-        CodeToken("b", 3),
+        CodeToken("a", 1, 1),
+        CodeToken("+", 2, 2),
+        CodeToken("b", 3, 3),
     )
 
     res = token_trigrams(tokens)
@@ -137,8 +137,8 @@ def test_different_lines() -> None:
 
 def test_empty_result() -> None:
     tokens: tuple[CodeToken, ...] = (
-        CodeToken("a", 1),
-        CodeToken("+", 2)
+        CodeToken("a", 1, 1),
+        CodeToken("+", 2, 2)
     )
 
     res = token_trigrams(tokens)
@@ -148,7 +148,7 @@ def test_empty_result() -> None:
     })
 
     tokens = (
-        CodeToken("a", 1),
+        CodeToken("a", 1, 1),
     )
 
     res = token_trigrams(tokens)
@@ -169,13 +169,13 @@ def test_empty_result() -> None:
 
 def test_all_elements_are_unique() -> None:
     tokens = (
-        CodeToken("a", 1),
-        CodeToken("+", 1),
-        CodeToken("b", 1),
-        CodeToken("+", 1),
-        CodeToken("b", 1),
-        CodeToken("+", 1),
-        CodeToken("b", 1)
+        CodeToken("a", 1, 1),
+        CodeToken("+", 1, 1),
+        CodeToken("b", 1, 1),
+        CodeToken("+", 1, 1),
+        CodeToken("b", 1, 1),
+        CodeToken("+", 1, 1),
+        CodeToken("b", 1, 1)
     )
 
     res = token_trigrams(tokens)
@@ -190,19 +190,31 @@ def test_all_elements_are_unique() -> None:
 
 def test_lines_mean_none() -> None:
     tokens = (
-        CodeToken("a", 1),
-        CodeToken("+", 1),
-        CodeToken("b", 1),
+        CodeToken("a", 1, 1),
+        CodeToken("+", 1, 1),
+        CodeToken("b", 1, 1),
     )
 
     res = token_trigrams(tokens)
 
     tokens = (
-        CodeToken("a", 1),
-        CodeToken("+", 2),
-        CodeToken("b", 3),
+        CodeToken("a", 1, 1),
+        CodeToken("+", 2, 2),
+        CodeToken("b", 3, 3),
     )
 
     res2 = token_trigrams(tokens)
 
     assert res == res2
+
+
+def test_end() -> None:
+    code = 'text = """hello\nworld"""\n'
+
+    res = code_tokens(code)
+
+    assert res == (
+        CodeToken("text", 1, 1),
+        CodeToken("=", 1, 1),
+        CodeToken('"""hello\nworld"""', 1, 2),
+    )

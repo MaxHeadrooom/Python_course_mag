@@ -22,6 +22,7 @@ SKIPPED_TOKEN_TYPES = frozenset(
 class CodeToken:
     text: str
     line: int
+    end_line: int
 
 
 def code_tokens(code: str) -> tuple[CodeToken, ...]:
@@ -32,7 +33,7 @@ def code_tokens(code: str) -> tuple[CodeToken, ...]:
 
         for tok in tokenize.generate_tokens(io.StringIO(code).readline):
             if tok.type not in SKIPPED_TOKEN_TYPES:
-                result.append(CodeToken(tok.string, tok.start[0]))
+                result.append(CodeToken(tok.string, tok.start[0], tok.end[0]))
     except (SyntaxError, tokenize.TokenError) as exc:
         raise AnalysisFailure(f"Некорректный Python: {exc}") from exc
 
