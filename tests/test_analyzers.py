@@ -22,23 +22,30 @@ def test_nonempty_line_numbers() -> None:
 
     assert analyzers.nonempty_line_numbers(test_str) == (2, 4)
 
+
 def test_empty_line_numbers() -> None:
     test_str = ""
 
     assert analyzers.nonempty_line_numbers(test_str) == ()
+
 
 def test_without_spaces_numbers() -> None:
     test_str = "a\nb"
 
     assert analyzers.nonempty_line_numbers(test_str) == (1, 2)
 
+
 def test_spaces_and_newlines_numbers() -> None:
     test_str = "          \n     \n"
 
     assert analyzers.nonempty_line_numbers(test_str) == ()
 
+
 def make_assignment() -> Assignment:
-    return Assignment("assignment-01", "from typing import Iterable\n", ("Наличие функции solve",))
+    return Assignment(
+        "assignment-01", "from typing import Iterable\n", ("Наличие функции solve",)
+    )
+
 
 def test_config_hash_changes_with_assignment() -> None:
     assignment = make_assignment()
@@ -71,12 +78,14 @@ def test_config_hash_changes() -> None:
 
     assert hash1 != hash2
 
+
 def make_context() -> AnalysisContext:
     return AnalysisContext(make_assignment())
 
 
 def make_finding() -> Finding:
     return Finding("rubric_feedback", None, (), "тест")
+
 
 def test_report_ids_are_unique(submission: Submission) -> None:
     context = make_context()
@@ -192,6 +201,7 @@ def test_no_match() -> None:
 
     assert res == ()
 
+
 def test_with_space_template() -> None:
     code = "a\nb\na\nb\n"
     template = "     \n"
@@ -207,6 +217,7 @@ def test_with_match_on_next_line() -> None:
     res = analyzers.template_ranges(code, template)
 
     assert res == ((3, 4),)
+
 
 def test_with_one_more_space_template() -> None:
     code = "a\nb\na\nb\n"
@@ -265,4 +276,3 @@ def test_template_matches_protocol(submission: Submission) -> None:
     report = analyzer.analyze(submission, make_context())
     assert report.analyzer_id == analyzer.analyzer_id
     assert report.analyzer_version == analyzer.analyzer_version
-

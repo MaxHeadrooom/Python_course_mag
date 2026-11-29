@@ -103,9 +103,6 @@ EVIDENCE_FIELDS = frozenset({"text", "code"})
 def validate_report(
     report: AnalysisReport, submission: Submission, context: AnalysisContext
 ) -> None:
-    """Проверка отчёта на границе: аннотация -> AnalysisReport ничего не гарантирует
-    во время выполнения, поэтому отчёт стороннего анализатора проверяется явно."""
-    # Часть 1: отчёт в целом
     if not isinstance(report, AnalysisReport):
         raise AnalysisFailure("analyzer must return AnalysisReport")
 
@@ -133,9 +130,6 @@ def validate_report(
     if created.tzinfo is None:
         raise AnalysisFailure("created_at must contain a timezone")
 
-    # Часть 2: находки и evidence.
-    # Число строк считается один раз на поле, а не для каждой evidence:
-    # иначе проверка отчёта с n evidence на тексте из n строк стоит O(n²).
     line_counts = {
         "text": len(submission.text.splitlines()),
         "code": len(submission.code.splitlines()),
@@ -152,7 +146,6 @@ def _validate_finding(
 
     score = finding.score
     if score is not None:
-        # bool — подкласс int, поэтому True отсекается проверкой type(...), а не isinstance
         if type(score) not in (int, float):
             raise AnalysisFailure("score must be a number or None")
         if not math.isfinite(score) or not 0 <= score <= 1:

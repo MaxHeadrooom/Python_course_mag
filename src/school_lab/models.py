@@ -9,6 +9,7 @@ class AIDeclaration:
     purpose: str | None
     verified_by_student: bool
 
+
 @dataclass(frozen=True, slots=True)
 class Submission:
     schema_version: int
@@ -21,11 +22,13 @@ class Submission:
     template_id: str | None
     ai_declaration: AIDeclaration
 
+
 @dataclass(frozen=True, slots=True)
 class Assignment:
     assignment_id: str
     allowed_template: str
     requirements: tuple[str, ...]
+
 
 @dataclass(frozen=True, slots=True)
 class Evidence:
@@ -34,12 +37,14 @@ class Evidence:
     start_line: int
     end_line: int
 
+
 @dataclass(frozen=True, slots=True)
 class Finding:
     kind: Literal["similarity", "rubric_feedback", "processing_error"]
     score: float | None
     evidence: tuple[Evidence, ...]
     explanation: str
+
 
 @dataclass(frozen=True, slots=True)
 class AnalysisReport:

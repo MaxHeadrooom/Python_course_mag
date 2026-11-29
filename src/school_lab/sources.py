@@ -38,9 +38,11 @@ class JSONLSource:
         handle = self.path.open("r", encoding="utf-8")
 
         try:
+
             def record_generator() -> Iterator[SourceRecord]:
                 for line_no, raw in enumerate(handle, start=1):
                     yield SourceRecord(line_no=line_no, raw=raw.rstrip("\n"))
+
             yield record_generator()
         finally:
             handle.close()

@@ -27,14 +27,19 @@ def reject_constant(value: str) -> object:
 
 def parse_submission(raw: str) -> Submission:
     try:
-        data = json.loads(raw, object_pairs_hook=reject_repeated_keys, parse_constant=reject_constant)
+        data = json.loads(
+            raw, object_pairs_hook=reject_repeated_keys, parse_constant=reject_constant
+        )
     except json.JSONDecodeError as e:
         raise SubmissionError("invalid_json", field="$", message=str(e)) from e
 
     if not isinstance(data, dict):
         raise SubmissionError("invalid_json", field="$", message="expected JSON object")
 
-    if type(data.get("schema_version", None)) is int and data["schema_version"] != SUPPORTED_SCHEMA_VERSION:
+    if (
+        type(data.get("schema_version", None)) is int
+        and data["schema_version"] != SUPPORTED_SCHEMA_VERSION
+    ):
         raise SubmissionError(
             "unsupported_version",
             field="schema_version",

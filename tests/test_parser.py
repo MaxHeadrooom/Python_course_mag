@@ -189,4 +189,6 @@ def test_version_as_string() -> None:
 def test_missing_nested_field() -> None:
     payload = valid_payload()
     del payload["ai_declaration"]["verified_by_student"]
-    expect_error(json.dumps(payload), "schema_error", "ai_declaration.verified_by_student")
+    expect_error(
+        json.dumps(payload), "schema_error", "ai_declaration.verified_by_student"
+    )
