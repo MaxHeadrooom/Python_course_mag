@@ -8,6 +8,9 @@ class AnalyzerRegistry:
     def __init__(self) -> None:
         self._factories: dict[str, Callable[[], Analyzer]] = {}
 
+    def names(self) -> tuple[str, ...]:
+        return tuple(self._factories)
+
     def register(self, name: str, factory: Callable[[], Analyzer]) -> None:
         if not name.strip():
             raise AnalysisFailure("analyzer name must not be empty")

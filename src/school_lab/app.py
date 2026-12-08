@@ -10,11 +10,16 @@
 import json
 from collections.abc import Callable, Mapping
 from dataclasses import dataclass
+from functools import partial
 from pathlib import Path
 
 from .analysis_service import AnalysisService
 from .analyzers import Analyzer, LengthAnalyzer, TemplateAnalyzer
 from .errors import AnalysisFailure
+from .job_adapters import AsyncAnalyzer, AsyncAnalyzerRegistry, ProcessAnalyzerAdapter
+from .job_executor import JobExecutor
+from .job_service import JobService
+from .jobs import ExecutorConfig
 from .models import Assignment
 from .registry import AnalyzerRegistry
 from .repository import InMemorySubmissionRepository
@@ -99,3 +104,16 @@ def load_assignment(path: Path) -> Assignment:
         allowed_template=data["allowed_template"],
         requirements=tuple(data["requirements"]),
     )
+
+
+def build_job_service(
+    application: Application, config: ExecutorConfig | None = None
+) -> JobService:
+    registry = AsyncAnalyzerRegistry()
+
+    def create(name: str) -> AsyncAnalyzer:
+        return ProcessAnalyzerAdapter(application.registry.create(name))
+
+    for name in application.registry.names():
+        registry.register(name, partial(create, name))
+    return JobService(application.repository, registry, JobExecutor(config))

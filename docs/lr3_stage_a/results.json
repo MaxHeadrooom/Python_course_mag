@@ -1,0 +1,288 @@
+{
+  "workload": {
+    "jobs": 20,
+    "io_delay_seconds": 0.01,
+    "io_failures": [
+      "batch-005",
+      "batch-015"
+    ],
+    "cpu_rounds": 1000,
+    "repeats": 3,
+    "queue_limit": 20,
+    "timeout_seconds": 30,
+    "submission_hash": "4fc8ca09d9c9c4df18a35538a68ad8ab01203c5933488f155da14990d209a50d"
+  },
+  "environment": {
+    "python": "3.13.0 (tags/v3.13.0:60403a5, Oct  7 2024, 09:38:07) [MSC v.1941 64 bit (AMD64)]",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "processor": "AMD64 Family 25 Model 97 Stepping 2, AuthenticAMD",
+    "base_commit": "5be735037acbdd8501e1b6998b482f5eda03ed4a",
+    "source_hash": "4c47b74d65e54089f462b4f1d17b87f79ce424344dc46c1428e8b0ae9722fce6"
+  },
+  "runs": {
+    "io": [
+      {
+        "repeat": 1,
+        "mode": "async_io_1",
+        "wall_seconds": 0.3168169999989914,
+        "throughput": 63.127925585002295,
+        "errors": 2,
+        "statuses": {
+          "succeeded": 18,
+          "failed": 2
+        },
+        "peak_active": 1,
+        "results_hash": "4b8027173271bc9c69ab07782863246762623b8028547ff05f4613bf10b9e093"
+      },
+      {
+        "repeat": 1,
+        "mode": "async_io_3",
+        "wall_seconds": 0.10732190000271657,
+        "throughput": 186.3552546078084,
+        "errors": 2,
+        "statuses": {
+          "succeeded": 18,
+          "failed": 2
+        },
+        "peak_active": 3,
+        "results_hash": "4b8027173271bc9c69ab07782863246762623b8028547ff05f4613bf10b9e093"
+      },
+      {
+        "repeat": 2,
+        "mode": "async_io_1",
+        "wall_seconds": 0.31977890000416664,
+        "throughput": 62.543213450729255,
+        "errors": 2,
+        "statuses": {
+          "succeeded": 18,
+          "failed": 2
+        },
+        "peak_active": 1,
+        "results_hash": "4b8027173271bc9c69ab07782863246762623b8028547ff05f4613bf10b9e093"
+      },
+      {
+        "repeat": 2,
+        "mode": "async_io_3",
+        "wall_seconds": 0.10806620000221301,
+        "throughput": 185.07174305740773,
+        "errors": 2,
+        "statuses": {
+          "succeeded": 18,
+          "failed": 2
+        },
+        "peak_active": 3,
+        "results_hash": "4b8027173271bc9c69ab07782863246762623b8028547ff05f4613bf10b9e093"
+      },
+      {
+        "repeat": 3,
+        "mode": "async_io_1",
+        "wall_seconds": 0.31412750000163214,
+        "throughput": 63.66841489489486,
+        "errors": 2,
+        "statuses": {
+          "succeeded": 18,
+          "failed": 2
+        },
+        "peak_active": 1,
+        "results_hash": "4b8027173271bc9c69ab07782863246762623b8028547ff05f4613bf10b9e093"
+      },
+      {
+        "repeat": 3,
+        "mode": "async_io_3",
+        "wall_seconds": 0.1070012999989558,
+        "throughput": 186.91361693918836,
+        "errors": 2,
+        "statuses": {
+          "succeeded": 18,
+          "failed": 2
+        },
+        "peak_active": 3,
+        "results_hash": "4b8027173271bc9c69ab07782863246762623b8028547ff05f4613bf10b9e093"
+      }
+    ],
+    "cpu": [
+      {
+        "repeat": 1,
+        "mode": "sequential_sync",
+        "wall_seconds": 0.946048999998311,
+        "throughput": 21.14055403053722,
+        "errors": 0,
+        "statuses": {
+          "succeeded": 20
+        },
+        "peak_active": 1,
+        "results_hash": "519cdb40ee3e6d09e37fd96a14025ef8744ab71284c2f7ec3b8de6b0e38d7e90"
+      },
+      {
+        "repeat": 1,
+        "mode": "threads_3",
+        "wall_seconds": 0.9823197999940021,
+        "throughput": 20.359968311869636,
+        "errors": 0,
+        "statuses": {
+          "succeeded": 20
+        },
+        "peak_active": 3,
+        "results_hash": "519cdb40ee3e6d09e37fd96a14025ef8744ab71284c2f7ec3b8de6b0e38d7e90"
+      },
+      {
+        "repeat": 1,
+        "mode": "processes_1",
+        "wall_seconds": 5.647374100000889,
+        "throughput": 3.541468945717064,
+        "errors": 0,
+        "statuses": {
+          "succeeded": 20
+        },
+        "peak_active": 1,
+        "results_hash": "519cdb40ee3e6d09e37fd96a14025ef8744ab71284c2f7ec3b8de6b0e38d7e90"
+      },
+      {
+        "repeat": 1,
+        "mode": "processes_3",
+        "wall_seconds": 2.399149099997885,
+        "throughput": 8.336288895099363,
+        "errors": 0,
+        "statuses": {
+          "succeeded": 20
+        },
+        "peak_active": 3,
+        "results_hash": "519cdb40ee3e6d09e37fd96a14025ef8744ab71284c2f7ec3b8de6b0e38d7e90"
+      },
+      {
+        "repeat": 2,
+        "mode": "sequential_sync",
+        "wall_seconds": 0.9618697999976575,
+        "throughput": 20.79283495546768,
+        "errors": 0,
+        "statuses": {
+          "succeeded": 20
+        },
+        "peak_active": 1,
+        "results_hash": "519cdb40ee3e6d09e37fd96a14025ef8744ab71284c2f7ec3b8de6b0e38d7e90"
+      },
+      {
+        "repeat": 2,
+        "mode": "threads_3",
+        "wall_seconds": 0.978336300002411,
+        "throughput": 20.442868162972907,
+        "errors": 0,
+        "statuses": {
+          "succeeded": 20
+        },
+        "peak_active": 3,
+        "results_hash": "519cdb40ee3e6d09e37fd96a14025ef8744ab71284c2f7ec3b8de6b0e38d7e90"
+      },
+      {
+        "repeat": 2,
+        "mode": "processes_1",
+        "wall_seconds": 5.725731099999393,
+        "throughput": 3.493003714408125,
+        "errors": 0,
+        "statuses": {
+          "succeeded": 20
+        },
+        "peak_active": 1,
+        "results_hash": "519cdb40ee3e6d09e37fd96a14025ef8744ab71284c2f7ec3b8de6b0e38d7e90"
+      },
+      {
+        "repeat": 2,
+        "mode": "processes_3",
+        "wall_seconds": 2.3699732000022777,
+        "throughput": 8.438913992774593,
+        "errors": 0,
+        "statuses": {
+          "succeeded": 20
+        },
+        "peak_active": 3,
+        "results_hash": "519cdb40ee3e6d09e37fd96a14025ef8744ab71284c2f7ec3b8de6b0e38d7e90"
+      },
+      {
+        "repeat": 3,
+        "mode": "sequential_sync",
+        "wall_seconds": 0.9537845000013476,
+        "throughput": 20.969097317026794,
+        "errors": 0,
+        "statuses": {
+          "succeeded": 20
+        },
+        "peak_active": 1,
+        "results_hash": "519cdb40ee3e6d09e37fd96a14025ef8744ab71284c2f7ec3b8de6b0e38d7e90"
+      },
+      {
+        "repeat": 3,
+        "mode": "threads_3",
+        "wall_seconds": 1.015486799995415,
+        "throughput": 19.694987665118152,
+        "errors": 0,
+        "statuses": {
+          "succeeded": 20
+        },
+        "peak_active": 3,
+        "results_hash": "519cdb40ee3e6d09e37fd96a14025ef8744ab71284c2f7ec3b8de6b0e38d7e90"
+      },
+      {
+        "repeat": 3,
+        "mode": "processes_1",
+        "wall_seconds": 5.6895432000019355,
+        "throughput": 3.515220694693591,
+        "errors": 0,
+        "statuses": {
+          "succeeded": 20
+        },
+        "peak_active": 1,
+        "results_hash": "519cdb40ee3e6d09e37fd96a14025ef8744ab71284c2f7ec3b8de6b0e38d7e90"
+      },
+      {
+        "repeat": 3,
+        "mode": "processes_3",
+        "wall_seconds": 2.394824500006507,
+        "throughput": 8.351342655775259,
+        "errors": 0,
+        "statuses": {
+          "succeeded": 20
+        },
+        "peak_active": 3,
+        "results_hash": "519cdb40ee3e6d09e37fd96a14025ef8744ab71284c2f7ec3b8de6b0e38d7e90"
+      }
+    ]
+  },
+  "medians": {
+    "io": {
+      "async_io_1": {
+        "wall_seconds": 0.3168169999989914,
+        "throughput": 63.127925585002295,
+        "errors": 2.0
+      },
+      "async_io_3": {
+        "wall_seconds": 0.10732190000271657,
+        "throughput": 186.3552546078084,
+        "errors": 2.0
+      }
+    },
+    "cpu": {
+      "processes_1": {
+        "wall_seconds": 5.6895432000019355,
+        "throughput": 3.515220694693591,
+        "errors": 0.0
+      },
+      "processes_3": {
+        "wall_seconds": 2.394824500006507,
+        "throughput": 8.351342655775259,
+        "errors": 0.0
+      },
+      "sequential_sync": {
+        "wall_seconds": 0.9537845000013476,
+        "throughput": 20.969097317026794,
+        "errors": 0.0
+      },
+      "threads_3": {
+        "wall_seconds": 0.9823197999940021,
+        "throughput": 20.359968311869636,
+        "errors": 0.0
+      }
+    }
+  },
+  "same_results_across_modes": true,
+  "timing_scope": "wall time includes service lifecycle, worker startup, report validation and cleanup; data preparation excluded"
+}
