@@ -1,7 +1,10 @@
 """Внутренний worker доверенных анализаторов. stdin/stdout не являются внешним API."""
 
+import os
 import pickle
+import struct
 import sys
+import threading
 from contextlib import redirect_stdout
 
 from .job_adapters import WorkerResult, validate_result
@@ -9,7 +12,20 @@ from .jobs import JobServiceError
 
 
 def main() -> None:
-    analyzer, submission, context = pickle.loads(sys.stdin.buffer.read())
+    header = sys.stdin.buffer.read(8)
+    if len(header) != 8:
+        return
+    size = struct.unpack("!Q", header)[0]
+    payload = sys.stdin.buffer.read(size)
+
+    def watch_parent() -> None:
+        # os.read не держит lock BufferedReader при завершении интерпретатора.
+        while os.read(sys.stdin.fileno(), 1):
+            pass
+        os._exit(86)
+
+    threading.Thread(target=watch_parent, daemon=True, name="parent-lifeline").start()
+    analyzer, submission, context = pickle.loads(payload)
     sys.stdout.buffer.write(b"READY\n")
     sys.stdout.buffer.flush()
     try:

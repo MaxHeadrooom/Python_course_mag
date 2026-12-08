@@ -1,0 +1,14 @@
+{
+  "real_http": true,
+  "server_processes": 2,
+  "submit": 201,
+  "enqueue": 202,
+  "status": "succeeded",
+  "report_count": 1,
+  "foreign_teacher": 404,
+  "history_after_restart": "same job and report",
+  "idempotency_after_restart": "same job",
+  "submission_id": "lr3-demo-8914294960a94fc9801a5649c504ac3e",
+  "job_id": "57b31de5-581c-4025-8690-4e43967ebd1b",
+  "report_id": "462d5ff0-ab21-4527-9375-9fac9230b174"
+}

@@ -1,0 +1,21 @@
+{
+  "checked_at_utc": "2026-12-08T18:55:27.801972+00:00",
+  "tests": 303,
+  "installed_package_tests": 303,
+  "postgres_integration": "passed, no skips",
+  "alembic_upgrade_and_check": "passed",
+  "mypy": "passed",
+  "ruff": "passed",
+  "non_editable_install": "passed",
+  "python": "3.13.0 (tags/v3.13.0:60403a5, Oct  7 2024, 09:38:07) [MSC v.1941 64 bit (AMD64)]",
+  "postgresql": "16.15",
+  "dependencies": {
+    "fastapi": "0.165.2",
+    "sqlalchemy": "2.0.59",
+    "alembic": "1.20.1",
+    "asyncpg": "0.32.0",
+    "uvicorn": "0.56.0",
+    "httpx": "0.29.0",
+    "psutil": "7.2.2"
+  }
+}

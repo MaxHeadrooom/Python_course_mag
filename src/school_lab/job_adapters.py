@@ -1,6 +1,7 @@
 import asyncio
 import os
 import pickle
+import struct
 import subprocess
 import sys
 from collections.abc import Callable
@@ -130,15 +131,9 @@ class ProcessAnalyzerAdapter:
         writer, reader, errors = process.stdin, process.stdout, process.stderr
 
         async def send() -> None:
-            try:
-                writer.write(payload)
-                await writer.drain()
-            finally:
-                writer.close()
-                try:
-                    await writer.wait_closed()
-                except (BrokenPipeError, ConnectionResetError):
-                    pass
+            # stdin остаётся lifeline: worker заметит EOF при аварии родителя.
+            writer.write(struct.pack("!Q", len(payload)) + payload)
+            await writer.drain()
 
         async def receive() -> bytes:
             if await reader.readline() != b"READY\n":
