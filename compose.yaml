@@ -1,6 +1,28 @@
+x-backend: &backend
+  image: school-lab:1.0.0
+  build:
+    context: .
+    target: runtime
+  environment: &backend-environment
+    SCHOOL_LAB_DATABASE_URL: postgresql+asyncpg://school_lab:${SCHOOL_LAB_DB_PASSWORD:?Run examples/setup_backend.py first}@db:5432/school_lab
+    SCHOOL_LAB_AUTH_FILE: /run/school_lab/auth.json
+    SCHOOL_LAB_ASSIGNMENTS_FILE: /app/data/lr2/assignments.json
+    SCHOOL_LAB_MAX_ATTEMPTS: ${SCHOOL_LAB_MAX_ATTEMPTS:-3}
+  volumes:
+    - type: bind
+      source: ./${SCHOOL_LAB_AUTH_FILE:-data/local/auth.json}
+      target: /run/school_lab/auth.json
+      read_only: true
+      bind:
+        create_host_path: false
+  read_only: true
+  tmpfs:
+    - /tmp
+  init: true
+
 services:
   db:
-    image: postgres:16-alpine
+    image: postgres:16-alpine@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685
     environment:
       POSTGRES_DB: school_lab
       POSTGRES_USER: school_lab
@@ -14,6 +36,39 @@ services:
       interval: 2s
       timeout: 3s
       retries: 30
+
+  migrate:
+    <<: *backend
+    command: ["python", "-m", "alembic", "upgrade", "head"]
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: "no"
+
+  api:
+    <<: *backend
+    ports:
+      - "127.0.0.1:${SCHOOL_LAB_API_PORT:-8000}:8000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+    stop_grace_period: 30s
+
+  tests:
+    profiles: [checks]
+    image: school-lab-tests:1.0.0
+    build:
+      context: .
+      target: tests
+    environment:
+      SCHOOL_LAB_TEST_DATABASE_URL: postgresql+asyncpg://school_lab:${SCHOOL_LAB_DB_PASSWORD}@db:5432/school_lab
+    depends_on:
+      db:
+        condition: service_healthy
+    init: true
 
 volumes:
   postgres_data:

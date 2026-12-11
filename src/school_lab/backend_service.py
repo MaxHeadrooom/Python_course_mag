@@ -25,7 +25,14 @@ from .jobs import (
     JobServiceError,
     JobStatus,
 )
-from .models import AnalysisReport, Assignment, Submission
+from .models import (
+    AnalysisReport,
+    Assignment,
+    DecisionOutcome,
+    StudentFeedback,
+    Submission,
+    TeacherDecision,
+)
 from .postgres_store import (
     ExecutionAttempt,
     PostgresStore,
@@ -163,6 +170,30 @@ class BackendService:
     async def reports(self, submission_id: str, principal: Principal) -> tuple[AnalysisReport, ...]:
         await self.owned_submission(submission_id, principal)
         return await self.store.reports(submission_id)
+
+    async def report(self, report_id: str, principal: Principal) -> AnalysisReport:
+        report = await self.store.report(report_id)
+        await self.owned_submission(report.submission_id, principal)
+        return report
+
+    async def decide(self, report_id: str, principal: Principal, outcome: DecisionOutcome,
+                     rationale: str, feedback: str = "", decision_id: str | None = None) -> tuple[TeacherDecision, bool]:
+        self._ensure_ready()
+        await self.report(report_id, principal)
+        if principal.role != "teacher":
+            raise JobServiceError("forbidden", "Teacher access required")
+        return await self.store.record_decision(report_id, principal.principal_id, outcome, rationale, feedback, decision_id)
+
+    async def decisions(self, report_id: str, principal: Principal) -> tuple[TeacherDecision, ...]:
+        await self.report(report_id, principal)
+        if principal.role != "teacher":
+            raise JobServiceError("forbidden", "Teacher access required")
+        return await self.store.decisions(report_id)
+
+    async def feedback(self, report_id: str, principal: Principal) -> tuple[StudentFeedback, ...]:
+        await self.report(report_id, principal)
+        decisions = await self.store.decisions(report_id)
+        return tuple(StudentFeedback(item.decision_id, item.report_id, item.outcome, item.feedback, item.created_at) for item in decisions)
 
     async def cancel(self, job_id: str, principal: Principal) -> SavedJob:
         await self.get(job_id, principal)

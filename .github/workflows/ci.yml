@@ -1,0 +1,46 @@
+name: Backend release checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine@sha256:cf78e76683b9ca8c5733cbbdce6c9262b45b6767934dd0a95e671f9a0fc20685
+        env:
+          POSTGRES_USER: school_lab
+          POSTGRES_DB: school_lab
+          POSTGRES_PASSWORD: ci-ephemeral-only
+        ports: [5432:5432]
+        options: --health-cmd "pg_isready -U school_lab -d school_lab" --health-interval 2s --health-timeout 3s --health-retries 30
+    env:
+      SCHOOL_LAB_DATABASE_URL: postgresql+asyncpg://school_lab:ci-ephemeral-only@127.0.0.1:5432/school_lab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r requirements/test.txt
+      - run: python -m pip install --no-build-isolation --no-deps -e .
+      - run: python benchmarks/check_lr4.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: validation-and-wheel
+          path: |
+            docs/lr4/validation.json
+            dist/*.whl
+  compose:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python examples/setup_backend.py
+      - run: docker compose --env-file data/local/backend.env -p school-lab-ci up --build -d --wait api
+      - run: python examples/release_demo.py --output data/local/ci-demo.json
+      - run: docker compose --env-file data/local/backend.env -p school-lab-ci --profile checks build tests
+      - run: docker compose --env-file data/local/backend.env -p school-lab-ci --profile checks run --rm tests
+      - if: always()
+        run: docker compose --env-file data/local/backend.env -p school-lab-ci down

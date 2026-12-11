@@ -106,6 +106,22 @@ class ReportRow(Base):
     payload: Mapped[dict[str, Any]] = mapped_column(JSONB)
 
 
+class DecisionRow(Base):
+    __tablename__ = "teacher_decisions"
+    __table_args__ = (
+        CheckConstraint("outcome IN ('no_issue','needs_clarification','policy_violation')", name="ck_decision_outcome"),
+        CheckConstraint("outcome != 'policy_violation' OR length(btrim(rationale, E' \\t\\n\\r')) > 0", name="ck_decision_rationale"),
+    )
+
+    decision_id: Mapped[str] = mapped_column(String(36), primary_key=True)
+    report_id: Mapped[str] = mapped_column(ForeignKey("analysis_reports.report_id"), index=True)
+    teacher_id: Mapped[str] = mapped_column(String(200))
+    outcome: Mapped[str] = mapped_column(String(30))
+    rationale: Mapped[str] = mapped_column(String(10000))
+    feedback: Mapped[str] = mapped_column(String(10000))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+
+
 class Database:
     def __init__(self, settings: BackendSettings) -> None:
         self.settings = settings

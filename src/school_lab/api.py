@@ -1,3 +1,4 @@
+import uuid
 from collections.abc import AsyncIterator, Awaitable, Callable, Mapping
 from contextlib import asynccontextmanager
 from dataclasses import asdict, replace
@@ -7,7 +8,7 @@ from typing import Annotated
 from fastapi import Depends, FastAPI, Request, Response
 from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, model_validator
 from sqlalchemy.exc import SQLAlchemyError
 from starlette.responses import Response as StarletteResponse
 
@@ -21,7 +22,13 @@ from .diagnostics import SAFE_CODES, correlation_id
 from .errors import SubmissionError
 from .job_adapters import AsyncAnalyzer, AsyncAnalyzerRegistry, ProcessAnalyzerAdapter
 from .jobs import TERMINAL_STATUSES, JobIssue, JobServiceError, JobStatus
-from .models import AnalysisReport, Assignment
+from .models import (
+    AnalysisReport,
+    Assignment,
+    DecisionOutcome,
+    StudentFeedback,
+    TeacherDecision,
+)
 from .postgres_store import ExecutionAttempt, SavedJob
 from .schemas import SubmissionIn
 from .service import Acceptance
@@ -34,6 +41,23 @@ class AnalysisRequest(BaseModel):
     idempotency_key: str = Field(min_length=1, max_length=200, pattern=r".*\S.*")
     config_version: str = Field(default="1", min_length=1, max_length=100, pattern=r".*\S.*")
     timeout_seconds: float | None = Field(default=None, gt=0)
+
+
+class DecisionRequest(BaseModel):
+    model_config = ConfigDict(strict=True, extra="forbid")
+
+    outcome: DecisionOutcome
+    rationale: str = Field(max_length=10000)
+    feedback: str = Field(default="", max_length=10000)
+    decision_id: str | None = Field(default=None, max_length=36)
+
+    @model_validator(mode="after")
+    def validate_decision(self) -> "DecisionRequest":
+        if self.outcome == "policy_violation" and not self.rationale.strip():
+            raise ValueError("policy_violation requires rationale")
+        if self.decision_id is not None:
+            self.decision_id = str(uuid.UUID(self.decision_id))
+        return self
 
 
 class JobResponse(BaseModel):
@@ -117,7 +141,7 @@ def create_app(
         finally:
             await backend.close()
 
-    app = FastAPI(title="School Lab Backend", version="0.4.0a1", lifespan=lifespan)
+    app = FastAPI(title="School Lab Backend", version="1.0.0", lifespan=lifespan)
     app.state.backend = backend
     security = HTTPBearer(auto_error=False)
 
@@ -200,5 +224,23 @@ def create_app(
         record = await backend.cancel(job_id, actor)
         response.status_code = 200 if record.job.status in TERMINAL_STATUSES else 202
         return public_job(record)
+
+    @app.get("/reports/{report_id}", response_model=AnalysisReport)
+    async def report(report_id: str, actor: Annotated[Principal, Depends(principal)]) -> AnalysisReport:
+        return await backend.report(report_id, actor)
+
+    @app.post("/reports/{report_id}/decisions", response_model=TeacherDecision)
+    async def decide(report_id: str, body: DecisionRequest, response: Response, actor: Annotated[Principal, Depends(principal)]) -> TeacherDecision:
+        result, created = await backend.decide(report_id, actor, body.outcome, body.rationale, body.feedback, body.decision_id)
+        response.status_code = 201 if created else 200
+        return result
+
+    @app.get("/reports/{report_id}/decisions", response_model=tuple[TeacherDecision, ...])
+    async def decisions(report_id: str, actor: Annotated[Principal, Depends(principal)]) -> tuple[TeacherDecision, ...]:
+        return await backend.decisions(report_id, actor)
+
+    @app.get("/reports/{report_id}/feedback", response_model=tuple[StudentFeedback, ...])
+    async def feedback(report_id: str, actor: Annotated[Principal, Depends(principal)]) -> tuple[StudentFeedback, ...]:
+        return await backend.feedback(report_id, actor)
 
     return app

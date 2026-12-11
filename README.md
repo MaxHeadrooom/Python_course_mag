@@ -1,5 +1,60 @@
 # school-lab
 
+## Релиз 1.0 — быстрый запуск
+
+Backend-вариант ЛР1–4. Нужны Python 3.12+ для генератора/демонстрации и Docker с Linux containers. Контейнер содержит установленный wheel версии 1.0.0, миграции и локальные анализаторы. При первой сборке нужен доступ к образам и PyPI; работающий baseline не обращается к внешней модели.
+
+```powershell
+python examples/setup_backend.py
+docker compose --env-file data/local/backend.env -p school-lab-lr3 up --build -d --wait api
+python examples/release_demo.py --output data/local/release_demo.json
+```
+
+Сохранено имя Compose-проекта из ЛР3, чтобы использовать прежний том PostgreSQL. `setup_backend.py` оставляет существующие секреты, а при первом запуске генерирует случайные токены, пароль и свободные порты в игнорируемом `data/local/`. `.env.example` описывает поля без действующих секретов. Compose передаёт секреты через окружение и монтирует auth.json только для чтения; они не входят в образ.
+
+Сервисы: db → migrate → api. Миграция должна завершиться до API, health использует `/ready`, `/live` проверяет только живой HTTP-процесс. Внутри API один worker и ограниченный dispatcher; масштабирование несколькими экземплярами на одну схему не поддерживается. Процесс работает от uid 10001, файловая система API доступна только для чтения, временные файлы — в tmpfs.
+
+URL берётся из `SCHOOL_LAB_API_PORT` в локальном env (для старой конфигурации — 8000). Swagger доступен по `/docs`. `release_demo.py` сам читает нужные локальные токены и не выводит их. Он проверяет сдачу с AI-декларацией, анализ, два ручных решения, повтор запроса, чтение студентом отчёта/обратной связи и отказы чужим пользователям.
+
+Отчёт: [Word](docs/LR4_report.docx), [PDF](docs/LR4_report.pdf). [Схема, эксплуатация и границы](docs/RELEASE.md), [проверка одногруппником](docs/PEER_CHECK.md), [вклад ИИ](AI_USAGE.md).
+
+### Ручное решение и доступ
+
+TeacherDecision хранится отдельно от AnalysisReport: decision_id, report_id, teacher_id, outcome, rationale, created_at и явно опубликованный feedback. Outcome — no_issue, needs_clarification или policy_violation. Для последнего требуется непустое rationale. Teacher_id определяется токеном; score и AI-декларация не выставляют outcome автоматически.
+
+| Маршрут | Кто и что получает |
+|---|---|
+| GET /reports/{id} | Student своего отчёта; teacher своего задания |
+| POST /reports/{id}/decisions | Только teacher своего задания; 201 новая запись |
+| GET /reports/{id}/decisions | Только teacher своего задания; полная история |
+| GET /reports/{id}/feedback | Владелец/teacher; только опубликованные поля |
+
+Внутреннее rationale и teacher_id не входят в StudentFeedback. Пустой feedback не заменяется внутренним текстом. Новое решение добавляется в историю. Опциональный UUID decision_id в POST позволяет безопасно повторить тот же запрос: 200 и прежняя запись; другая нагрузка под тем же id — 409. Без него каждый ручной POST создаёт новую запись. Чужой отчёт не раскрывается и возвращает 404; student не принимает решение и получает 403.
+
+### Автоматические проверки релиза
+
+```powershell
+python -m pip install -e ".[dev]"
+python benchmarks/check_lr4.py
+docker compose --env-file data/local/backend.env -p school-lab-lr3 --profile checks build tests
+docker compose --env-file data/local/backend.env -p school-lab-lr3 --profile checks run --rm tests
+```
+
+`check_lr4.py` использует настоящую PostgreSQL, запрещает пропуски, проверяет Alembic, все тесты, mypy strict, ruff, собирает dist/school_lab-1.0.0-py3-none-any.whl и повторяет тесты с ним вне исходного каталога. Версии Docker-зависимостей зафиксированы в requirements/, базовые образы — digest-ами. Workflow `.github/workflows/ci.yml` повторяет unit/integration и Compose-сценарий после отправки в GitHub; локальная проверка не выдаётся за уже выполненный GitHub Actions run.
+
+Проверка отдельного стенда с новым томом и рестартом API:
+
+```powershell
+python examples/setup_backend.py --directory data/local/release-check
+python benchmarks/check_release.py
+```
+
+Результаты: [Windows и wheel](docs/lr4/validation.json), [Linux Compose и перезапуск](docs/lr4/container_validation.json), [HTTP-сценарий](docs/lr4/release_demo.json). Проверка другим человеком пока ожидается; инструкция готова, пользователь передаст её одногруппнику. Его результат сохраняется отдельно и не подменяется автоматическими прогонами.
+
+Остановка с сохранением данных: `docker compose --env-file data/local/backend.env -p school-lab-lr3 down`. Данные остаются в postgres_data. Известные ограничения: учебные токены вместо управления аккаунтами, один процесс API на схему, явный рестарт после конечного отказа БД, отсутствие sandbox для чужого кода. Анализ не является автоматическим вердиктом о нарушении.
+
+---
+
 Система онлайн-школы: приём сдач и анализаторы (ЛР 1), сходство и оценка качества (ЛР 2), PostgreSQL и HTTP API (ЛР 3), отказы и восстановление (ЛР 4, этап А).
 
 **Траектория:** Backend · **Уровень:** основной + углубление Backend (сборка из конфигурации, проверка конфигурации до первого запроса) · **Этапы:** А и Б

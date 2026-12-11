@@ -1,0 +1,27 @@
+{
+  "checked_at_utc": "2026-12-11T18:48:08.744200+00:00",
+  "real_http": true,
+  "submission_id": "release-demo-e06565d3fea443faa6c8df6256c2e8bd",
+  "job_id": "03c586b4-1cdc-48de-8402-cd92ea3725d1",
+  "report_id": "ad01855c-62bb-55a7-ad3f-bcea9785e854",
+  "analysis_status": "succeeded",
+  "ai_declaration_submitted": true,
+  "analyzer_created_decisions": 0,
+  "manual_decisions": 2,
+  "outcomes": [
+    "needs_clarification",
+    "no_issue"
+  ],
+  "decision_replay": "same decision",
+  "analysis_replay": "same job",
+  "student_reads_report": true,
+  "private_rationale_hidden": true,
+  "foreign_report": 404,
+  "foreign_decision": 404,
+  "student_decision": 403,
+  "blank_violation_rationale": 422,
+  "decision_ids": [
+    "b265bc96-9127-4b01-965f-d900080bb2eb",
+    "d2dde72d-c15b-49be-8cf5-af2764cad802"
+  ]
+}

@@ -57,3 +57,34 @@ class AnalysisReport:
     findings: tuple[Finding, ...]
     created_at: str
     review_required: bool
+
+
+DecisionOutcome = Literal["no_issue", "needs_clarification", "policy_violation"]
+
+
+@dataclass(frozen=True, slots=True)
+class TeacherDecision:
+    decision_id: str
+    report_id: str
+    teacher_id: str
+    outcome: DecisionOutcome
+    rationale: str
+    created_at: str
+    feedback: str = ""  # явно опубликованный студенту текст; rationale остаётся внутренним
+
+    def __post_init__(self) -> None:
+        if not all(value.strip() for value in (self.decision_id, self.report_id, self.teacher_id, self.created_at)):
+            raise ValueError("decision identity must be nonempty")
+        if self.outcome not in {"no_issue", "needs_clarification", "policy_violation"}:
+            raise ValueError("unknown decision outcome")
+        if self.outcome == "policy_violation" and not self.rationale.strip():
+            raise ValueError("policy_violation requires rationale")
+
+
+@dataclass(frozen=True, slots=True)
+class StudentFeedback:
+    decision_id: str
+    report_id: str
+    outcome: DecisionOutcome
+    feedback: str
+    created_at: str

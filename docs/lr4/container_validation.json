@@ -1,0 +1,172 @@
+{
+  "checked_at_utc": "2026-12-11T18:48:56.292295+00:00",
+  "verification_kind": "automated",
+  "fresh_compose_project": "school-lab-release-check",
+  "linux_tests": 345,
+  "no_skips": true,
+  "runtime": {
+    "python": "3.13.18",
+    "uid": 10001,
+    "version": "1.0.0",
+    "source_hash": "71ea817089c6aa212a364b94f1de05ab899f8f27c78edd094bdaa38c60befe3c"
+  },
+  "image_id": "sha256:1e0032515b93811bbdc9672b05fc368a10895c3eb00609fee246f2fc73aa406d",
+  "history_after_api_restart": "same report, decisions and feedback",
+  "api_pid_changed": true,
+  "secrets_in_api_logs": false,
+  "local_config_in_image": false,
+  "wall_seconds": 54.63397850000183,
+  "demo": {
+    "checked_at_utc": "2026-12-11T18:48:08.744200+00:00",
+    "real_http": true,
+    "submission_id": "release-demo-e06565d3fea443faa6c8df6256c2e8bd",
+    "job_id": "03c586b4-1cdc-48de-8402-cd92ea3725d1",
+    "report_id": "ad01855c-62bb-55a7-ad3f-bcea9785e854",
+    "analysis_status": "succeeded",
+    "ai_declaration_submitted": true,
+    "analyzer_created_decisions": 0,
+    "manual_decisions": 2,
+    "outcomes": [
+      "needs_clarification",
+      "no_issue"
+    ],
+    "decision_replay": "same decision",
+    "analysis_replay": "same job",
+    "student_reads_report": true,
+    "private_rationale_hidden": true,
+    "foreign_report": 404,
+    "foreign_decision": 404,
+    "student_decision": 403,
+    "blank_violation_rationale": 422,
+    "decision_ids": [
+      "b265bc96-9127-4b01-965f-d900080bb2eb",
+      "d2dde72d-c15b-49be-8cf5-af2764cad802"
+    ]
+  },
+  "commands": [
+    [
+      "docker",
+      "compose",
+      "--env-file",
+      "data\\local\\release-check\\backend.env",
+      "-p",
+      "school-lab-release-check",
+      "build",
+      "api",
+      "tests"
+    ],
+    [
+      "docker",
+      "compose",
+      "--env-file",
+      "data\\local\\release-check\\backend.env",
+      "-p",
+      "school-lab-release-check",
+      "up",
+      "-d",
+      "--wait",
+      "api"
+    ],
+    [
+      "docker",
+      "compose",
+      "--env-file",
+      "data\\local\\release-check\\backend.env",
+      "-p",
+      "school-lab-release-check",
+      "ps",
+      "-q",
+      "api"
+    ],
+    [
+      "docker",
+      "inspect",
+      "--format",
+      "{{.State.Pid}}",
+      "c3401d1d0dd178985fd4a18e0dd0cab3149e72ae2ac6746f8bda4ce0ebf766ea"
+    ],
+    [
+      "docker",
+      "compose",
+      "--env-file",
+      "data\\local\\release-check\\backend.env",
+      "-p",
+      "school-lab-release-check",
+      "restart",
+      "api"
+    ],
+    [
+      "docker",
+      "compose",
+      "--env-file",
+      "data\\local\\release-check\\backend.env",
+      "-p",
+      "school-lab-release-check",
+      "up",
+      "-d",
+      "--wait",
+      "api"
+    ],
+    [
+      "docker",
+      "inspect",
+      "--format",
+      "{{.State.Pid}}",
+      "c3401d1d0dd178985fd4a18e0dd0cab3149e72ae2ac6746f8bda4ce0ebf766ea"
+    ],
+    [
+      "docker",
+      "compose",
+      "--env-file",
+      "data\\local\\release-check\\backend.env",
+      "-p",
+      "school-lab-release-check",
+      "logs",
+      "--no-color",
+      "api"
+    ],
+    [
+      "docker",
+      "compose",
+      "--env-file",
+      "data\\local\\release-check\\backend.env",
+      "-p",
+      "school-lab-release-check",
+      "--profile",
+      "checks",
+      "run",
+      "--rm",
+      "tests"
+    ],
+    [
+      "docker",
+      "run",
+      "--rm",
+      "--entrypoint",
+      "python",
+      "school-lab:1.0.0",
+      "-c",
+      "import json,os,platform,pathlib,school_lab; from importlib.metadata import version; from school_lab.hashing import stable_hash; root=pathlib.Path(school_lab.__file__).parent; assert not pathlib.Path('/app/data/local').exists(); assert not any(k.startswith('SCHOOL_LAB_') for k in os.environ); print(json.dumps({'python':platform.python_version(),'uid':os.getuid(),'version':version('school-lab'), 'source_hash':stable_hash({'src/school_lab/'+p.name:p.read_text(encoding='utf-8') for p in root.glob('*.py')})}))"
+    ],
+    [
+      "docker",
+      "run",
+      "--rm",
+      "--entrypoint",
+      "python",
+      "school-lab:1.0.0",
+      "-m",
+      "pip",
+      "check"
+    ],
+    [
+      "docker",
+      "image",
+      "inspect",
+      "--format",
+      "{{.Id}}",
+      "school-lab:1.0.0"
+    ]
+  ],
+  "external_person_verification": "pending; this automated run is not another person's check"
+}

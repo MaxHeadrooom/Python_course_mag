@@ -20,6 +20,7 @@ def auth_fixture() -> tuple[TestAuthAdapter, dict[str, str], dict[str, Principal
         "student": Principal("student", "student", "student-001"),
         "other_student": Principal("other-student", "student", "student-other"),
         "teacher": Principal("teacher", "teacher", assignment_ids=("assignment-01",)),
+        "second_teacher": Principal("second-teacher", "teacher", assignment_ids=("assignment-01",)),
         "other_teacher": Principal("other-teacher", "teacher", assignment_ids=("assignment-other",)),
     }
     tokens = {name: secrets.token_urlsafe(24) for name in principals}

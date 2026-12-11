@@ -10,7 +10,14 @@ from sqlalchemy import func, or_, select, text
 from sqlalchemy.dialects.postgresql import insert
 
 from .analyzers import AnalysisContext
-from .database import AttemptRow, Database, JobRow, ReportRow, SubmissionRow
+from .database import (
+    AttemptRow,
+    Database,
+    DecisionRow,
+    JobRow,
+    ReportRow,
+    SubmissionRow,
+)
 from .diagnostics import SAFE_CODES, correlation_id, job_event
 from .hashing import stable_hash, submission_hash
 from .jobs import (
@@ -23,7 +30,7 @@ from .jobs import (
     transition,
     validate_timeout,
 )
-from .models import AnalysisReport, Submission
+from .models import AnalysisReport, DecisionOutcome, Submission, TeacherDecision
 from .reliability import RetryPolicy, error_kind
 from .service import Acceptance
 
@@ -63,6 +70,11 @@ def execution_attempt(row: AttemptRow) -> ExecutionAttempt:
     return ExecutionAttempt(row.job_id, row.attempt_no, row.status, row.started_at.isoformat(),
                             row.finished_at.isoformat() if row.finished_at else None,
                             row.duration_ms, row.error_code, row.retryable)
+
+
+def teacher_decision(row: DecisionRow) -> TeacherDecision:
+    return TeacherDecision(row.decision_id, row.report_id, row.teacher_id, cast(DecisionOutcome, row.outcome),
+                           row.rationale, row.created_at.isoformat(), row.feedback)
 
 
 def end_attempt(row: AttemptRow, status: str, error_code: str | None) -> None:
@@ -287,6 +299,39 @@ class PostgresStore:
             rows = await session.scalars(select(ReportRow).join(JobRow, ReportRow.job_id == JobRow.job_id)
                                          .where(JobRow.submission_id == submission_id).order_by(JobRow.created_at, JobRow.job_id))
             return tuple(TypeAdapter(AnalysisReport).validate_python(row.payload) for row in rows)
+
+    async def report(self, report_id: str) -> AnalysisReport:
+        async with self.database.sessions() as session:
+            row = await session.get(ReportRow, report_id)
+            if row is None:
+                raise JobServiceError("not_found", "Object not found")
+            return TypeAdapter(AnalysisReport).validate_python(row.payload)
+
+    async def record_decision(self, report_id: str, teacher_id: str, outcome: DecisionOutcome,
+                              rationale: str, feedback: str, decision_id: str | None = None) -> tuple[TeacherDecision, bool]:
+        key = str(uuid.UUID(decision_id)) if decision_id else str(uuid.uuid4())
+        async with self.database.sessions.begin() as session:
+            report = await session.get(ReportRow, report_id, with_for_update=True)
+            if report is None:
+                raise JobServiceError("not_found", "Object not found")
+            decision = TeacherDecision(key, report_id, teacher_id, outcome, rationale, now(), feedback)
+            values = asdict(decision)
+            values["created_at"] = datetime.fromisoformat(decision.created_at)
+            inserted = await session.scalar(insert(DecisionRow).values(**values).on_conflict_do_nothing(index_elements=["decision_id"]).returning(DecisionRow.decision_id))
+            if inserted is not None:
+                return decision, True
+            previous = await session.get(DecisionRow, key)
+            assert previous is not None
+            if previous.report_id != report_id:
+                raise JobServiceError("not_found", "Object not found")
+            if (previous.teacher_id, previous.outcome, previous.rationale, previous.feedback) != (teacher_id, outcome, rationale, feedback):
+                raise JobServiceError("conflict", "decision_id already used with another payload")
+            return teacher_decision(previous), False
+
+    async def decisions(self, report_id: str) -> tuple[TeacherDecision, ...]:
+        async with self.database.sessions() as session:
+            rows = await session.scalars(select(DecisionRow).where(DecisionRow.report_id == report_id).order_by(DecisionRow.created_at, DecisionRow.decision_id))
+            return tuple(teacher_decision(row) for row in rows)
 
     async def recover(self, random_value: Callable[[], float] = random.random) -> int:
         recovered: list[tuple[SavedJob, ExecutionAttempt]] = []
