@@ -1,0 +1,244 @@
+{
+  "checked_at_utc": "2026-12-11T17:51:35.859447+00:00",
+  "tests": 341,
+  "installed_package_tests": 341,
+  "postgres_integration": "passed, no skips",
+  "alembic_upgrade_and_check": "passed",
+  "mypy": "passed",
+  "ruff": "passed",
+  "non_editable_install": "passed",
+  "python": "3.13.0 (tags/v3.13.0:60403a5, Oct  7 2024, 09:38:07) [MSC v.1941 64 bit (AMD64)]",
+  "postgresql": "16.15",
+  "wall_seconds": 89.62256709999929,
+  "experiments": [
+    {
+      "test": "test_persistent_retries_and_permanent_errors[failures0-succeeded-3]",
+      "module": "tests.test_backend_reliability",
+      "seconds": 1.182,
+      "result": "passed"
+    },
+    {
+      "test": "test_persistent_retries_and_permanent_errors[failures1-failed-3]",
+      "module": "tests.test_backend_reliability",
+      "seconds": 0.827,
+      "result": "passed"
+    },
+    {
+      "test": "test_persistent_retries_and_permanent_errors[failures2-failed-1]",
+      "module": "tests.test_backend_reliability",
+      "seconds": 0.668,
+      "result": "passed"
+    },
+    {
+      "test": "test_persistent_retries_and_permanent_errors[failures3-failed-1]",
+      "module": "tests.test_backend_reliability",
+      "seconds": 0.669,
+      "result": "passed"
+    },
+    {
+      "test": "test_persistent_retries_and_permanent_errors[failures4-failed-1]",
+      "module": "tests.test_backend_reliability",
+      "seconds": 0.677,
+      "result": "passed"
+    },
+    {
+      "test": "test_persistent_retries_and_permanent_errors[failures5-failed-1]",
+      "module": "tests.test_backend_reliability",
+      "seconds": 0.667,
+      "result": "passed"
+    },
+    {
+      "test": "test_persistent_retries_and_permanent_errors[failures6-failed-1]",
+      "module": "tests.test_backend_reliability",
+      "seconds": 0.691,
+      "result": "passed"
+    },
+    {
+      "test": "test_result_delivery_retry_does_not_repeat_analysis[False]",
+      "module": "tests.test_backend_reliability",
+      "seconds": 0.612,
+      "result": "passed"
+    },
+    {
+      "test": "test_result_delivery_retry_does_not_repeat_analysis[True]",
+      "module": "tests.test_backend_reliability",
+      "seconds": 0.806,
+      "result": "passed"
+    },
+    {
+      "test": "test_lost_owner_connection_makes_ready_false_but_process_live",
+      "module": "tests.test_backend_reliability",
+      "seconds": 0.489,
+      "result": "passed"
+    },
+    {
+      "test": "test_durable_backoff_survives_restart_and_can_be_cancelled",
+      "module": "tests.test_backend_reliability",
+      "seconds": 0.689,
+      "result": "passed"
+    },
+    {
+      "test": "test_unavailable_database_at_start_keeps_liveness",
+      "module": "tests.test_backend_reliability",
+      "seconds": 2.375,
+      "result": "passed"
+    },
+    {
+      "test": "test_delivery_exhaustion_fails_closed_and_recovers_without_duplicate",
+      "module": "tests.test_backend_reliability",
+      "seconds": 1.01,
+      "result": "passed"
+    },
+    {
+      "test": "test_zero_backoff_waits_for_previous_execution_cleanup",
+      "module": "tests.test_backend_reliability",
+      "seconds": 0.648,
+      "result": "passed"
+    },
+    {
+      "test": "test_unknown_and_permanent_errors_are_not_retryable[schema_error]",
+      "module": "tests.test_reliability",
+      "seconds": 0.0,
+      "result": "passed"
+    },
+    {
+      "test": "test_unknown_and_permanent_errors_are_not_retryable[invalid_json]",
+      "module": "tests.test_reliability",
+      "seconds": 0.001,
+      "result": "passed"
+    },
+    {
+      "test": "test_unknown_and_permanent_errors_are_not_retryable[invalid_code]",
+      "module": "tests.test_reliability",
+      "seconds": 0.0,
+      "result": "passed"
+    },
+    {
+      "test": "test_unknown_and_permanent_errors_are_not_retryable[invalid_report]",
+      "module": "tests.test_reliability",
+      "seconds": 0.0,
+      "result": "passed"
+    },
+    {
+      "test": "test_unknown_and_permanent_errors_are_not_retryable[timeout]",
+      "module": "tests.test_reliability",
+      "seconds": 0.001,
+      "result": "passed"
+    },
+    {
+      "test": "test_unknown_and_permanent_errors_are_not_retryable[worker_error]",
+      "module": "tests.test_reliability",
+      "seconds": 0.0,
+      "result": "passed"
+    },
+    {
+      "test": "test_unknown_and_permanent_errors_are_not_retryable[interrupted]",
+      "module": "tests.test_reliability",
+      "seconds": 0.001,
+      "result": "passed"
+    },
+    {
+      "test": "test_unknown_and_permanent_errors_are_not_retryable[unknown]",
+      "module": "tests.test_reliability",
+      "seconds": 0.001,
+      "result": "passed"
+    },
+    {
+      "test": "test_unknown_and_permanent_errors_are_not_retryable[None]",
+      "module": "tests.test_reliability",
+      "seconds": 0.0,
+      "result": "passed"
+    },
+    {
+      "test": "test_only_explicit_transient_contract_is_retryable[dependency_unavailable]",
+      "module": "tests.test_reliability",
+      "seconds": 0.0,
+      "result": "passed"
+    },
+    {
+      "test": "test_only_explicit_transient_contract_is_retryable[rate_limited]",
+      "module": "tests.test_reliability",
+      "seconds": 0.001,
+      "result": "passed"
+    },
+    {
+      "test": "test_backoff_jitter_and_cap_are_deterministic",
+      "module": "tests.test_reliability",
+      "seconds": 0.001,
+      "result": "passed"
+    },
+    {
+      "test": "test_invalid_retry_configuration[0-1-2-0]",
+      "module": "tests.test_reliability",
+      "seconds": 0.001,
+      "result": "passed"
+    },
+    {
+      "test": "test_invalid_retry_configuration[21-1-2-0]",
+      "module": "tests.test_reliability",
+      "seconds": 0.001,
+      "result": "passed"
+    },
+    {
+      "test": "test_invalid_retry_configuration[True-1-2-0]",
+      "module": "tests.test_reliability",
+      "seconds": 0.001,
+      "result": "passed"
+    },
+    {
+      "test": "test_invalid_retry_configuration[3--1-2-0]",
+      "module": "tests.test_reliability",
+      "seconds": 0.001,
+      "result": "passed"
+    },
+    {
+      "test": "test_invalid_retry_configuration[3-2-1-0]",
+      "module": "tests.test_reliability",
+      "seconds": 0.001,
+      "result": "passed"
+    },
+    {
+      "test": "test_invalid_retry_configuration[3-1-2-2]",
+      "module": "tests.test_reliability",
+      "seconds": 0.001,
+      "result": "passed"
+    },
+    {
+      "test": "test_invalid_retry_configuration[3-nan-2-0]",
+      "module": "tests.test_reliability",
+      "seconds": 0.001,
+      "result": "passed"
+    },
+    {
+      "test": "test_invalid_retry_configuration[3-1-inf-0]",
+      "module": "tests.test_reliability",
+      "seconds": 0.001,
+      "result": "passed"
+    },
+    {
+      "test": "test_structured_event_has_only_safe_fields",
+      "module": "tests.test_reliability",
+      "seconds": 0.001,
+      "result": "passed"
+    },
+    {
+      "test": "test_real_crash_windows_and_bounded_recovery[before-1]",
+      "module": "tests.test_reliability_crash",
+      "seconds": 2.395,
+      "result": "passed"
+    },
+    {
+      "test": "test_real_crash_windows_and_bounded_recovery[after-1]",
+      "module": "tests.test_reliability_crash",
+      "seconds": 1.883,
+      "result": "passed"
+    },
+    {
+      "test": "test_real_crash_windows_and_bounded_recovery[before-3]",
+      "module": "tests.test_reliability_crash",
+      "seconds": 4.665,
+      "result": "passed"
+    }
+  ],
+  "source_hash": "5d379daca8a83d9ba134857d0ff8a0d31140278cb0b3ecde6c921d7af6aae816"
+}

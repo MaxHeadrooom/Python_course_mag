@@ -73,6 +73,29 @@ class JobRow(Base):
     )
     error_payload: Mapped[dict[str, Any] | None] = mapped_column(JSONB)
     cancel_requested: Mapped[bool] = mapped_column(Boolean, default=False, server_default=text("false"))
+    correlation_id: Mapped[str] = mapped_column(String(36), server_default=text("'00000000-0000-0000-0000-000000000000'"))
+    retry_policy: Mapped[dict[str, Any]] = mapped_column(JSONB, server_default=text("'{\"max_attempts\": 1,\"base_seconds\": 0.1,\"cap_seconds\": 5.0,\"jitter\": 0.2}'::jsonb"))
+    recovery_safe: Mapped[bool] = mapped_column(Boolean, server_default=text("false"))
+    next_run_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), index=True)
+
+
+class AttemptRow(Base):
+    __tablename__ = "execution_attempts"
+    __table_args__ = (
+        CheckConstraint("attempt_no > 0", name="ck_execution_attempt_no"),
+        CheckConstraint("status IN ('running','succeeded','failed','cancelled','timed_out','interrupted')", name="ck_execution_status"),
+        CheckConstraint("(status = 'running') = (finished_at IS NULL)", name="ck_execution_finished"),
+        CheckConstraint("duration_ms >= 0", name="ck_execution_duration"),
+    )
+
+    job_id: Mapped[str] = mapped_column(ForeignKey("analysis_jobs.job_id"), primary_key=True)
+    attempt_no: Mapped[int] = mapped_column(Integer, primary_key=True)
+    status: Mapped[str] = mapped_column(String(20))
+    started_at: Mapped[datetime] = mapped_column(DateTime(timezone=True))
+    finished_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    duration_ms: Mapped[float] = mapped_column(Float, default=0)
+    error_code: Mapped[str | None] = mapped_column(String(100))
+    retryable: Mapped[bool] = mapped_column(Boolean, default=False)
 
 
 class ReportRow(Base):

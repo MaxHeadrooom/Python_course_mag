@@ -8,6 +8,7 @@ from dotenv import load_dotenv
 from sqlalchemy.engine import make_url
 
 from .jobs import ExecutorConfig, JobServiceError
+from .reliability import RetryPolicy
 
 
 @dataclass(frozen=True, slots=True)
@@ -18,6 +19,7 @@ class BackendSettings:
     database_schema: str = "public"
     executor: ExecutorConfig = field(default_factory=ExecutorConfig)
     poll_interval: float = 0.1
+    retry: RetryPolicy = field(default_factory=RetryPolicy)
 
     def __post_init__(self) -> None:
         try:
@@ -46,5 +48,11 @@ class BackendSettings:
                 int(os.environ.get("SCHOOL_LAB_CONCURRENCY", "3")),
                 int(os.environ.get("SCHOOL_LAB_QUEUE_LIMIT", "20")),
                 float(os.environ.get("SCHOOL_LAB_TIMEOUT", "30")),
+            ),
+            retry=RetryPolicy(
+                int(os.environ.get("SCHOOL_LAB_MAX_ATTEMPTS", "3")),
+                float(os.environ.get("SCHOOL_LAB_BACKOFF", "0.1")),
+                float(os.environ.get("SCHOOL_LAB_BACKOFF_CAP", "5")),
+                float(os.environ.get("SCHOOL_LAB_JITTER", "0.2")),
             ),
         )

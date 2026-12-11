@@ -89,7 +89,8 @@ class WorkerResult:
 class ProcessAnalyzerAdapter:
     """Один управляемый процесс на sync analyze. Тайм-аут действительно останавливает CPU."""
 
-    def __init__(self, analyzer: Analyzer) -> None:
+    def __init__(self, analyzer: Analyzer, *, recovery_safe: bool = False) -> None:
+        self.recovery_safe = recovery_safe
         self.analyzer = analyzer
         self.analyzer_id = analyzer.analyzer_id
         self.analyzer_version = analyzer.analyzer_version

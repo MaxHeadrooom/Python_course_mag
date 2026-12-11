@@ -1,4 +1,4 @@
-from collections.abc import AsyncIterator, Mapping
+from collections.abc import AsyncIterator, Awaitable, Callable, Mapping
 from contextlib import asynccontextmanager
 from dataclasses import asdict, replace
 from functools import partial
@@ -9,6 +9,7 @@ from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 from pydantic import BaseModel, ConfigDict, Field
 from sqlalchemy.exc import SQLAlchemyError
+from starlette.responses import Response as StarletteResponse
 
 from .app import build_application
 from .auth import Principal, TestAuthAdapter
@@ -16,11 +17,12 @@ from .backend_service import BackendService
 from .backend_settings import BackendSettings
 from .corpus import load_assignments
 from .database import Database
+from .diagnostics import SAFE_CODES, correlation_id
 from .errors import SubmissionError
 from .job_adapters import AsyncAnalyzer, AsyncAnalyzerRegistry, ProcessAnalyzerAdapter
 from .jobs import TERMINAL_STATUSES, JobIssue, JobServiceError, JobStatus
 from .models import AnalysisReport, Assignment
-from .postgres_store import SavedJob
+from .postgres_store import ExecutionAttempt, SavedJob
 from .schemas import SubmissionIn
 from .service import Acceptance
 
@@ -50,6 +52,9 @@ class JobResponse(BaseModel):
     report_id: str | None
     error: JobIssue | None
     cancel_requested: bool
+    correlation_id: str
+    max_attempts: int
+    next_run_at: str | None
 
 
 PUBLIC_ERRORS = {
@@ -61,14 +66,22 @@ PUBLIC_ERRORS = {
     "interrupted": "Execution interrupted by server restart",
     "persistence_error": "Result could not be saved",
     "config_incompatible": "Saved analyzer version unavailable",
+    "dependency_unavailable": "Dependency unavailable; execution attempts exhausted",
+    "rate_limited": "Dependency rate limit; execution attempts exhausted",
+    "retry_exhausted": "Execution attempts exhausted",
+    "schema_error": "Invalid submission schema",
+    "invalid_code": "Invalid submitted code",
 }
 
 
 def public_job(record: SavedJob) -> JobResponse:
     job = record.job
     if job.error is not None:
-        job = replace(job, error=JobIssue(job.error.code, PUBLIC_ERRORS.get(job.error.code, "Analysis failed")))
-    return JobResponse.model_validate({**asdict(job), "cancel_requested": record.cancel_requested})
+        code = job.error.code if job.error.code in SAFE_CODES else "analysis_error"
+        job = replace(job, error=JobIssue(code, PUBLIC_ERRORS.get(code, "Analysis failed")))
+    return JobResponse.model_validate({**asdict(job), "cancel_requested": record.cancel_requested,
+                                       "correlation_id": record.correlation_id, "max_attempts": record.retry_policy.max_attempts,
+                                       "next_run_at": record.next_run_at.isoformat() if record.next_run_at else None})
 
 
 def default_registry() -> AsyncAnalyzerRegistry:
@@ -76,7 +89,8 @@ def default_registry() -> AsyncAnalyzerRegistry:
     registry = AsyncAnalyzerRegistry()
 
     def create(name: str) -> AsyncAnalyzer:
-        return ProcessAnalyzerAdapter(application.registry.create(name))
+        # Известные локальные анализаторы не выполняют внешних записей.
+        return ProcessAnalyzerAdapter(application.registry.create(name), recovery_safe=True)
 
     for name in application.registry.names():
         registry.register(name, partial(create, name))
@@ -95,14 +109,24 @@ def create_app(
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         try:
-            await backend.start()
+            try:
+                await backend.start()
+            except (SQLAlchemyError, OSError, TimeoutError):
+                backend.fail_closed()
             yield
         finally:
             await backend.close()
 
-    app = FastAPI(title="School Lab Backend", version="0.3.0", lifespan=lifespan)
+    app = FastAPI(title="School Lab Backend", version="0.4.0a1", lifespan=lifespan)
     app.state.backend = backend
     security = HTTPBearer(auto_error=False)
+
+    @app.middleware("http")
+    async def correlate(request: Request, call_next: Callable[[Request], Awaitable[StarletteResponse]]) -> StarletteResponse:
+        request.state.correlation_id = correlation_id(request.headers.get("X-Correlation-ID"))
+        response = await call_next(request)
+        response.headers["X-Correlation-ID"] = request.state.correlation_id
+        return response
 
     async def principal(credentials: Annotated[HTTPAuthorizationCredentials | None, Depends(security)]) -> Principal:
         if credentials is None:
@@ -127,8 +151,17 @@ def create_app(
 
     @app.get("/health")
     async def health(response: Response) -> dict[str, bool]:
-        response.status_code = 200 if backend.ready else 503
-        return {"ready": backend.ready}
+        ready = await backend.readiness()
+        response.status_code = 200 if ready else 503
+        return {"ready": ready}
+
+    @app.get("/live")
+    async def live() -> dict[str, bool]:
+        return {"alive": True}
+
+    @app.get("/ready")
+    async def readiness(response: Response) -> dict[str, bool]:
+        return await health(response)
 
     @app.post("/submissions", response_model=Acceptance)
     async def submit(body: SubmissionIn, response: Response, actor: Annotated[Principal, Depends(principal)]) -> Acceptance:
@@ -141,14 +174,22 @@ def create_app(
         return result
 
     @app.post("/submissions/{submission_id}/analysis", status_code=202, response_model=JobResponse)
-    async def analyze(submission_id: str, body: AnalysisRequest, actor: Annotated[Principal, Depends(principal)]) -> JobResponse:
+    async def analyze(submission_id: str, body: AnalysisRequest, request: Request, actor: Annotated[Principal, Depends(principal)]) -> JobResponse:
         record = await backend.enqueue(submission_id, actor, body.analyzer_id, body.idempotency_key,
-                                       body.config_version, body.timeout_seconds)
+                                       body.config_version, body.timeout_seconds, correlation=request.state.correlation_id)
         return public_job(record)
 
     @app.get("/jobs/{job_id}", response_model=JobResponse)
     async def status(job_id: str, actor: Annotated[Principal, Depends(principal)]) -> JobResponse:
         return public_job(await backend.get(job_id, actor))
+
+    @app.get("/jobs/{job_id}/attempts", response_model=tuple[ExecutionAttempt, ...])
+    async def attempts(job_id: str, actor: Annotated[Principal, Depends(principal)]) -> tuple[ExecutionAttempt, ...]:
+        return await backend.attempts(job_id, actor)
+
+    @app.get("/diagnostics")
+    async def diagnostics(actor: Annotated[Principal, Depends(principal)]) -> dict[str, object]:
+        return await backend.summary(actor)
 
     @app.get("/submissions/{submission_id}/reports", response_model=tuple[AnalysisReport, ...])
     async def reports(submission_id: str, actor: Annotated[Principal, Depends(principal)]) -> tuple[AnalysisReport, ...]:

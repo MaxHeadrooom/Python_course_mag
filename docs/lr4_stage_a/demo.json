@@ -1,0 +1,156 @@
+{
+  "seed": 7,
+  "retry_policy": {
+    "max_attempts": 3,
+    "base_seconds": 0.01,
+    "cap_seconds": 0.1,
+    "jitter": 0.2
+  },
+  "cases": {
+    "transient_recovery": {
+      "job_id": "495608ad-9d80-47fd-aa27-942b8347e970",
+      "correlation_id": "8b086bc8-c9af-454c-b068-2561131f0f04",
+      "status": "succeeded",
+      "calls": 3,
+      "attempts": [
+        {
+          "job_id": "495608ad-9d80-47fd-aa27-942b8347e970",
+          "attempt_no": 1,
+          "status": "failed",
+          "started_at": "2026-12-11T17:49:56.170940+00:00",
+          "finished_at": "2026-12-11T17:49:56.209355+00:00",
+          "duration_ms": 38.415,
+          "error_code": "dependency_unavailable",
+          "retryable": true
+        },
+        {
+          "job_id": "495608ad-9d80-47fd-aa27-942b8347e970",
+          "attempt_no": 2,
+          "status": "failed",
+          "started_at": "2026-12-11T17:49:56.269356+00:00",
+          "finished_at": "2026-12-11T17:49:56.297740+00:00",
+          "duration_ms": 28.384,
+          "error_code": "dependency_unavailable",
+          "retryable": true
+        },
+        {
+          "job_id": "495608ad-9d80-47fd-aa27-942b8347e970",
+          "attempt_no": 3,
+          "status": "succeeded",
+          "started_at": "2026-12-11T17:49:56.371733+00:00",
+          "finished_at": "2026-12-11T17:49:56.396341+00:00",
+          "duration_ms": 24.608,
+          "error_code": null,
+          "retryable": false
+        }
+      ]
+    },
+    "exhausted": {
+      "job_id": "64850faf-429e-4570-9947-0cc3752da321",
+      "correlation_id": "6349c99e-ba1c-47f7-adb5-650a0a4edc6f",
+      "status": "failed",
+      "calls": 3,
+      "attempts": [
+        {
+          "job_id": "64850faf-429e-4570-9947-0cc3752da321",
+          "attempt_no": 1,
+          "status": "failed",
+          "started_at": "2026-12-11T17:49:56.233136+00:00",
+          "finished_at": "2026-12-11T17:49:56.264002+00:00",
+          "duration_ms": 30.866,
+          "error_code": "dependency_unavailable",
+          "retryable": true
+        },
+        {
+          "job_id": "64850faf-429e-4570-9947-0cc3752da321",
+          "attempt_no": 2,
+          "status": "failed",
+          "started_at": "2026-12-11T17:49:56.329590+00:00",
+          "finished_at": "2026-12-11T17:49:56.356751+00:00",
+          "duration_ms": 27.161,
+          "error_code": "dependency_unavailable",
+          "retryable": true
+        },
+        {
+          "job_id": "64850faf-429e-4570-9947-0cc3752da321",
+          "attempt_no": 3,
+          "status": "failed",
+          "started_at": "2026-12-11T17:49:56.414064+00:00",
+          "finished_at": "2026-12-11T17:49:56.436950+00:00",
+          "duration_ms": 22.886,
+          "error_code": "dependency_unavailable",
+          "retryable": true
+        }
+      ]
+    },
+    "permanent": {
+      "job_id": "f0400e53-a21d-4a78-8ab8-743bd1662874",
+      "correlation_id": "773050cc-823a-41d6-b437-530d133141a9",
+      "status": "failed",
+      "calls": 1,
+      "attempts": [
+        {
+          "job_id": "f0400e53-a21d-4a78-8ab8-743bd1662874",
+          "attempt_no": 1,
+          "status": "failed",
+          "started_at": "2026-12-11T17:49:56.293047+00:00",
+          "finished_at": "2026-12-11T17:49:56.321583+00:00",
+          "duration_ms": 28.535999999999998,
+          "error_code": "schema_error",
+          "retryable": false
+        }
+      ]
+    },
+    "invalid_result": {
+      "job_id": "3f254e96-3f5c-4e50-b940-fbd85b823dfe",
+      "correlation_id": "234e73ab-8b2b-451c-941f-20e30937c7fb",
+      "status": "failed",
+      "calls": 1,
+      "attempts": [
+        {
+          "job_id": "3f254e96-3f5c-4e50-b940-fbd85b823dfe",
+          "attempt_no": 1,
+          "status": "failed",
+          "started_at": "2026-12-11T17:49:56.383723+00:00",
+          "finished_at": "2026-12-11T17:49:56.411808+00:00",
+          "duration_ms": 28.084999999999997,
+          "error_code": "invalid_report",
+          "retryable": false
+        }
+      ]
+    },
+    "healthy": {
+      "job_id": "faccba91-9779-4fe3-bee7-8003deb63da5",
+      "correlation_id": "951278b4-58bc-41d7-94a8-76058c318376",
+      "status": "succeeded",
+      "calls": 1,
+      "attempts": [
+        {
+          "job_id": "faccba91-9779-4fe3-bee7-8003deb63da5",
+          "attempt_no": 1,
+          "status": "succeeded",
+          "started_at": "2026-12-11T17:49:56.453364+00:00",
+          "finished_at": "2026-12-11T17:49:56.476840+00:00",
+          "duration_ms": 23.476,
+          "error_code": null,
+          "retryable": false
+        }
+      ]
+    }
+  },
+  "summary": {
+    "jobs_by_status": {
+      "pending": 0,
+      "running": 0,
+      "succeeded": 2,
+      "failed": 3,
+      "cancelled": 0,
+      "timed_out": 0
+    },
+    "execution_attempts": 9,
+    "duration_ms": 252.417,
+    "retries": 4
+  },
+  "wall_seconds": 0.6019876999998814,
+  "scope": "synthetic backend with real PostgreSQL, separate temporary schema"
+}
